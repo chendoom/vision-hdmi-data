@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "catalogueVersion": 7,
+  "updatedOn": "2026-11-01",
+  "updateNotice": null,
+  "reportDestination": "https://github.com/chendoom/vision-hdmi-data/issues/new",
+  "thresholds": {
+    "mbpsFor1080p": 30,
+    "mbpsFor4K": 80,
+    "frameTimeMs": 16.7,
+    "forcedDisplayRateHz": 100,
+    "displayRateToleranceHz": 1.5,
+    "captureUsbMbpsFor4K60": 10000,
+    "encodeDroppedFramesAllowed": 2
+  },
+  "networkTest": {
+    "durationSeconds": 10,
+    "chunkBytes": 65536,
+    "sampleIntervalSeconds": 0.25,
+    "pingsPerSecond": 4
+  },
+  "testSettings": {
+    "sharpness": { "minimumWidthDegrees": 40, "maximumWidthDegrees": 110, "startingWidthDegrees": 70, "distanceMeters": 3 },
+    "smoothness": { "measureSeconds": 4, "settleSeconds": 1, "requestedRateHz": 120 },
+    "encode": { "warmUpSeconds": 1, "measuredSeconds": 4, "frameCount": 30 }
+  },
+  "companionApps": { "mac": null, "headset": null },
+  "headsets": [
+    { "identifier": "RealityDevice14,1", "model": "m2", "name": "Vision Pro (M2)" },
+    { "identifier": "RealityDevice17,1", "model": "m5", "name": "Vision Pro (M5)" }
+  ],
+  "macNames": {
+    "Mac16,13": "MacBook Air (15-inch, M4)"
+  },
+  "macVirtualDisplayNames": ["Vision", "Sidecar Display"],
+  "reportDisplayWords": [
+    "Apple", "Mac", "Vision", "Pro", "Virtual", "Sidecar", "Display", "(AirPlay)", "AirPlay",
+    "Built-in", "Retina", "Liquid", "XDR", "Studio", "Thunderbolt", "Cinema", "LCD", "LED", "Color", "Monitor", "TV", "Television",
+    "HDMI", "DisplayPort", "USB-C", "HDR", "4K", "5K", "6K", "8K",
+    "LG", "UltraFine", "UltraGear", "Dell", "Samsung", "BenQ", "ASUS", "Acer", "HP", "Lenovo", "Sony", "Philips"
+  ],
+  "captureCards": {
+    "known": [
+      {
+        "id": "elgato-4k-x",
+        "name": "Elgato 4K X",
+        "matchNames": ["Game Capture 4K X", "Elgato 4K X"],
+        "evidence": "documented",
+        "quirks": [
+          "Elgato says it needs a 10 Gbps connection for uncompressed 4K60. At 5 Gbps, uncompressed video stops at 4K30.",
+          "Elgato's HDMI input takes unencrypted signals only, so anything using HDCP copy protection won't capture.",
+          "Elgato says HDR capture is Windows only, so expect a normal picture rather than HDR on a Mac."
+        ],
+        "sourcesOfClaim": [
+          "https://www.elgato.com/us/en/explorer/products/capture/what-is-the-difference-between-elgato-game-capture-4k-x-and-4k-pro/",
+          "https://www.elgato.com/us/en/p/game-capture-4k-x"
+        ]
+      }
+    ],
+    "personalModelPrefixes": ["iPhone", "iPad"],
+    "notCaptureCards": [
+      "FaceTime", "Studio Display", "Desk View", "Webcam",
+      "Logitech", "BRIO", "Facecam", "Kiyo", "Insta360", "Opal",
+      "Virtual Camera", "OBS", "Camo", "ManyCam", "NDI"
+    ]
+  },
+  "routes": [
+    {
+      "id": "mac-games-virtual-display",
+      "title": "Mac Virtual Display",
+      "summary": "Show your Mac as a huge screen in the headset and play Mac games on it. It's built in, so there's nothing to install.",
+      "sources": ["macGames"],
+      "level": 0,
+      "kind": "guide",
+      "needs": ["mac", "headset"],
+      "picture": "The standard size goes up to 5K. Wide and ultrawide sizes are also available.",
+      "sound": "Mac sound plays in the headset. System sounds stay on the Mac.",
+      "lag": "No published figure. Try it and see how it feels.",
+      "cost": "Free. It's part of your Mac and headset.",
+      "evidence": "documented",
+      "warnings": [],
+      "steps": [
+        { "text": "Sign in to the same Apple Account on your Mac and headset, with two-factor authentication on.", "check": "askPerson" },
+        { "text": "Turn on iCloud Keychain on both.", "check": "askPerson" },
+        { "text": "Turn on Wi-Fi and Bluetooth on both.", "check": "askPerson" },
+        { "text": "Keep your Mac within 10 metres of the headset.", "check": "askPerson" },
+        { "text": "Make sure neither is sharing its internet connection.", "check": "askPerson" },
+        { "text": "Wearing the headset, look at your Mac, then select Connect. If Connect doesn't appear, go back over the steps above.", "check": "macVirtualDisplayActive" },
+        { "text": "Open your game on your Mac. It shows on the big screen in the headset, and its sound plays there too." },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": [
+        "https://support.apple.com/en-us/118521",
+        "https://support.apple.com/en-gb/guide/apple-vision-pro/tan357ede966/visionos"
+      ]
+    },
+    {
+      "id": "ps5-portal",
+      "title": "Portal",
+      "summary": "An app that plays your PS5 right on the headset, on a large curved screen. It uses Remote Play, which streams your PS5 over your network.",
+      "sources": ["ps5"],
+      "level": 1,
+      "kind": "guide",
+      "needs": ["headset", "ps5"],
+      "picture": "A Remote Play stream on a large curved screen. Not tested yet.",
+      "sound": "Not tested yet.",
+      "lag": "Not tested yet.",
+      "cost": "Free to download. Some features need a subscription, and the price isn't published on its site. Check the App Store.",
+      "evidence": "reported",
+      "warnings": [
+        "Portal isn't a Sony product.",
+        "A review warned that using 3D and Super Frame Rate together crashed the headset."
+      ],
+      "steps": [
+        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson" },
+        { "text": "Install Portal on your headset.", "link": "https://portalgaming.app", "check": "askPerson" },
+        { "text": "Follow Portal's own steps to connect to your PS5.", "check": "askPerson" },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": [
+        "https://portalgaming.app",
+        "https://apps.apple.com/app/id6737148404",
+        "https://appleinsider.com/articles/26/05/27/apple-vision-pro-playstation-5-are-the-perfect-combo-with-portal-remote-play-app"
+      ]
+    },
+    {
+      "id": "ps5-asobi",
+      "title": "Asobi",
+      "summary": "Another app that plays your PS5 on the headset, using Remote Play.",
+      "sources": ["ps5"],
+      "level": 1,
+      "kind": "guide",
+      "needs": ["headset", "ps5"],
+      "picture": "A Remote Play stream. Not tested yet.",
+      "sound": "Not tested yet.",
+      "lag": "Not tested yet.",
+      "cost": "The price isn't published on its site.",
+      "evidence": "reported",
+      "warnings": ["Asobi isn't affiliated with Sony."],
+      "steps": [
+        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson" },
+        { "text": "Install Asobi on your headset.", "link": "https://asobiapp.com", "check": "askPerson" },
+        { "text": "Follow Asobi's own steps to connect to your PS5.", "check": "askPerson" },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": ["https://asobiapp.com"]
+    },
+    {
+      "id": "ps5-sony-mac",
+      "title": "Sony's PS Remote Play on your Mac",
+      "summary": "Sony's own app runs on your Mac, and you see it on Mac Virtual Display. It's official and free.",
+      "sources": ["ps5"],
+      "level": 1,
+      "kind": "guide",
+      "needs": ["mac", "headset", "ps5"],
+      "picture": "A Remote Play stream shown on Mac Virtual Display. Not tested yet.",
+      "sound": "Should play in the headset through Mac Virtual Display. Not tested yet.",
+      "lag": "Expect more lag, because the stream passes through the Mac.",
+      "cost": "Free.",
+      "evidence": "reported",
+      "evidenceNote": "Sony documents its own app. Using it with Mac Virtual Display isn't tested yet.",
+      "warnings": [
+        "Sony's page lists macOS up to Tahoe. macOS 27 isn't listed yet, so it may not work there.",
+        "Sony documents its own part. The whole setup with Mac Virtual Display hasn't been tested yet."
+      ],
+      "steps": [
+        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson" },
+        { "text": "To start from rest mode, go to Settings > System > Power Saving > Features Available in Rest Mode. Turn on Stay Connected to the Internet and Enable Turning On PS5 from Network.", "check": "askPerson" },
+        { "text": "Install PS Remote Play on your Mac.", "link": "https://remoteplay.dl.playstation.net/remoteplay/lang/en/1100002.html", "check": "askPerson" },
+        { "text": "Connect your controller to the Mac by USB.", "check": "askPerson" },
+        { "text": "Sign in with the same account as your PS5.", "check": "askPerson" },
+        { "text": "Wearing the headset, look at your Mac, then select Connect.", "check": "macVirtualDisplayActive" },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": ["https://remoteplay.dl.playstation.net/remoteplay/lang/en/1100002.html"]
+    },
+    {
+      "id": "xbox-portal",
+      "title": "Portal for Xbox",
+      "summary": "Portal also lists Xbox Remote Play on the headset.",
+      "sources": ["xbox"],
+      "level": 1,
+      "kind": "guide",
+      "needs": ["headset", "xbox"],
+      "picture": "A Remote Play stream. Not tested yet.",
+      "sound": "Not tested yet.",
+      "lag": "Not tested yet.",
+      "cost": "Free to download. Some features need a subscription, and the price isn't published on its site. Check the App Store.",
+      "evidence": "reported",
+      "evidenceNote": "Portal's maker lists this. Not tested yet.",
+      "warnings": [],
+      "steps": [
+        { "text": "Install Portal on your headset.", "link": "https://portalgaming.app", "check": "askPerson" },
+        { "text": "Follow Portal's own steps to connect to your Xbox.", "check": "askPerson" },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": ["https://portalgaming.app", "https://apps.apple.com/app/id6737148404"]
+    },
+    {
+      "id": "capture-mac-display",
+      "title": "Capture card through your Mac",
+      "summary": "Your console plugs into a capture card on your Mac. A viewer app shows it full screen, and you see that on Mac Virtual Display.",
+      "sources": ["ps5", "xbox"],
+      "level": 2,
+      "kind": "guide",
+      "needs": ["mac", "headset", "captureCard"],
+      "picture": "The real HDMI signal rather than Remote Play. Not tested yet.",
+      "sound": "Should play in the headset through Mac Virtual Display. Not tested yet.",
+      "lag": "Not tested yet.",
+      "cost": "Needs a capture card. The viewer app may cost money.",
+      "evidence": "untested",
+      "warnings": [
+        "With HDCP off, Netflix and similar apps on the PS5 won't work until you turn it back on."
+      ],
+      "steps": [
+        { "text": "On a PS5, plug it straight into a TV. Then go to Settings > System > HDMI and turn off Enable HDCP. HDCP is copy protection, and a capture card can't show a picture while it's on.", "check": "askPerson" },
+        { "text": "Plug your console into the capture card, and the capture card into your Mac.", "check": "captureCardPresent" },
+        { "text": "Open a capture viewer on your Mac, such as Console Link, and make it full screen. This app doesn't have its own viewer yet.", "link": "https://apps.apple.com/py/app/console-link/id6448843682", "check": "askPerson" },
+        { "text": "Wearing the headset, look at your Mac, then select Connect.", "check": "macVirtualDisplayActive" },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": [
+        "https://www.elgato.com/us/en/explorer/products/capture/how-to-set-up-game-capture-4k-s-with-playstation-5-and-playstation-5-pro/",
+        "https://www.elgato.com/us/en/p/game-capture-4k-x",
+        "https://support.apple.com/en-us/118521",
+        "https://apps.apple.com/py/app/console-link/id6448843682"
+      ]
+    },
+    {
+      "id": "virtual-display-cable",
+      "title": "Mac Virtual Display by cable",
+      "summary": "Mac Virtual Display over a Developer Strap cable instead of Wi-Fi.",
+      "sources": ["macGames"],
+      "level": 3,
+      "kind": "guide",
+      "needs": ["mac", "headset", "strapGen2"],
+      "picture": "One person reports it's sharper than with a Gen 1 strap, which they found too blurry.",
+      "sound": "Should be the same as Mac Virtual Display over Wi-Fi. Not tested yet.",
+      "lag": "One person reports very low lag.",
+      "cost": "Needs a Developer Strap, Gen 2.",
+      "evidence": "reported",
+      "warnings": [],
+      "steps": [
+        { "text": "Connect the Developer Strap to your headset, and its cable to your Mac.", "check": "askPerson" },
+        { "text": "Wearing the headset, look at your Mac, then select Connect.", "check": "macVirtualDisplayActive" }
+      ],
+      "sourcesOfClaim": ["https://justin.searls.co/shots/2025-10-25-12h35m39s/"]
+    },
+    {
+      "id": "capture-direct",
+      "title": "Capture card straight into the headset",
+      "summary": "Your console plugs into a capture card, and the card plugs into the headset through the strap. This could give the sharpest picture and the lowest lag, but that's unproven.",
+      "sources": ["ps5", "xbox"],
+      "level": 3,
+      "kind": "guide",
+      "needs": ["headset", "captureCard", "strapGen2"],
+      "picture": "Unclear. One app claims 4K at 120 Hz on Gen 2, and another says 1080p.",
+      "sound": "No sound in the headset. Use headphones on the controller.",
+      "lag": "Not tested yet.",
+      "cost": "Needs a capture card and a Developer Strap, Gen 2. The capture app may cost money.",
+      "evidence": "reported",
+      "evidenceNote": "Reported by a developer and claimed by app makers, not tested yet.",
+      "warnings": [
+        "There's no sound in the headset on this route. Use headphones on the controller.",
+        "One app claims 4K at 120 Hz on Gen 2 and another says 1080p, so 4K60 is unproven.",
+        "HDMI Link gives 1080p as its limit on a Gen 1 strap. This app only counts a Gen 2 strap for now.",
+        "With HDCP off, Netflix and similar apps on the PS5 won't work until you turn it back on."
+      ],
+      "steps": [
+        { "text": "On a PS5, plug it straight into a TV. Then go to Settings > System > HDMI and turn off Enable HDCP. HDCP is copy protection, and a capture card can't show a picture while it's on.", "check": "askPerson" },
+        { "text": "Connect the Developer Strap to your headset, and plug the capture card into it.", "check": "captureCardPresent" },
+        { "text": "Open a capture app on the headset, such as HDMI Link.", "link": "https://apps.apple.com/gb/app/hdmi-link/id6755496628", "check": "askPerson" },
+        { "text": "Plug headphones into your controller for game sound." },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "sourcesOfClaim": [
+        "https://apps.apple.com/gb/app/hdmi-link/id6755496628",
+        "https://apps.apple.com/app/id6753173244",
+        "https://developer.apple.com/documentation/visionos/displaying-video-from-connected-devices"
+      ]
+    },
+    {
+      "id": "capture-cable-stream",
+      "title": "Stream over the strap with almost no quality loss",
+      "summary": "A planned way to send a picture with almost no loss of quality, with sound, from your Mac over the strap. It isn't built yet.",
+      "sources": ["ps5", "xbox"],
+      "level": 3,
+      "kind": "planned",
+      "needs": ["mac", "headset", "captureCard", "strapGen2"],
+      "picture": "The aim is 4K60 with almost no loss of quality. Not built or tested.",
+      "sound": "The aim is sound in the headset. Not built or tested.",
+      "lag": "Not built or tested.",
+      "cost": "Would need a capture card and a Developer Strap, Gen 2.",
+      "evidence": "untested",
+      "warnings": ["This route doesn't exist yet."],
+      "steps": [],
+      "sourcesOfClaim": []
+    }
+  ],
+  "purchases": [
+    {
+      "id": "capture-card",
+      "title": "Elgato 4K X capture card",
+      "reason": "Buy this if Remote Play's picture or lag falls short. It takes the real HDMI signal from your console. One developer reports an Xbox showing video through this card and a strap, with no resolution stated. Elgato supports Mac.",
+      "unlocks": [
+        "Should let you play over HDMI through your Mac with sound. Not tested yet.",
+        "With a Developer Strap as well, you can plug it straight into the headset, with no sound in the headset. Not tested yet."
+      ],
+      "provides": ["captureCard"],
+      "when": "always",
+      "evidence": "reported",
+      "warnings": [
+        "A PS5 needs HDCP turned off to work with a capture card. Netflix and similar apps on the PS5 won't work until you turn it back on."
+      ],
+      "link": "https://www.elgato.com/us/en/p/game-capture-4k-x"
+    },
+    {
+      "id": "developer-strap",
+      "title": "Developer Strap, Gen 2",
+      "reason": "One person reports a sharper picture than with a Gen 1 strap, and very low lag, using Mac Virtual Display by cable. Not tested yet.",
+      "unlocks": [
+        "Mac Virtual Display by cable",
+        "Capture card straight into the headset, with no sound in the headset"
+      ],
+      "provides": ["strapGen2"],
+      "when": "always",
+      "evidence": "reported",
+      "price": "About $299 US",
+      "warnings": ["It's sold only to developers. Check if it's sold in your region."]
+    },
+    {
+      "id": "new-mac",
+      "title": "A newer Mac",
+      "reason": "Your encode test shows this Mac can't send 4K60 fast enough, twice in a row. Try 1440p first, because that may be all you need. The test uses generated video, not a real game.",
+      "unlocks": ["Sending 4K60 from your Mac"],
+      "provides": [],
+      "when": "encodeTestFailed",
+      "helpsRoutes": ["capture-cable-stream"]
+    }
+  ],
+  "ladder": [
+    {
+      "id": "remote-play-headset",
+      "title": "Portal or Asobi on the headset",
+      "summary": "PS5 Remote Play right on the headset, on a large curved screen. Neither is a Sony product.",
+      "buy": "Nothing to start. Portal is free to download, but some features need a subscription, and the price isn't published on its site.",
+      "evidence": "reported",
+      "routes": ["ps5-portal", "ps5-asobi"]
+    },
+    {
+      "id": "remote-play-mac",
+      "title": "Sony's PS Remote Play on your Mac",
+      "summary": "Official and free, shown on Mac Virtual Display. Expect more lag, because the stream passes through the Mac. Sony's page lists macOS up to Tahoe, not 27 yet.",
+      "buy": "Nothing.",
+      "evidence": "reported",
+      "routes": ["ps5-sony-mac"]
+    },
+    {
+      "id": "capture-mac",
+      "title": "Capture card, your Mac and Mac Virtual Display",
+      "summary": "The real HDMI signal rather than Remote Play, with sound.",
+      "buy": "A capture card.",
+      "evidence": "untested",
+      "routes": ["capture-mac-display"]
+    },
+    {
+      "id": "capture-headset",
+      "title": "Capture card straight into the headset",
+      "summary": "Possibly the sharpest picture and lowest lag, but no sound in the headset. 4K60 is unproven.",
+      "buy": "A capture card and a Developer Strap, Gen 2.",
+      "evidence": "reported",
+      "routes": ["capture-direct"]
+    },
+    {
+      "id": "cable-stream",
+      "title": "Cable stream",
+      "summary": "4K60 with almost no loss of quality, with sound. It isn't built yet.",
+      "buy": "A capture card and a Developer Strap, Gen 2.",
+      "evidence": "untested",
+      "routes": ["capture-cable-stream"]
+    }
+  ],
+  "notes": [
+    {
+      "id": "mac-on-6ghz",
+      "severity": "warning",
+      "title": "Your Mac is on 6 GHz Wi-Fi",
+      "explanation": "Vision Pro can't use 6 GHz, so the signal has to travel through your router. Connecting your Mac by Ethernet is better, with an adapter if it has no Ethernet port. Moving it to 5 GHz Wi-Fi may also help.",
+      "detail": "Wi-Fi rate: {value} Mbps"
+    },
+    {
+      "id": "mac-on-2ghz",
+      "severity": "warning",
+      "title": "Your Mac is on 2.4 GHz Wi-Fi",
+      "explanation": "That's too slow for streaming video. Move your Mac to 5 GHz Wi-Fi, or connect it by Ethernet.",
+      "detail": "Wi-Fi rate: {value} Mbps"
+    },
+    {
+      "id": "mac-on-5ghz",
+      "severity": "info",
+      "title": "Your Mac is on 5 GHz Wi-Fi",
+      "explanation": "This should work. Ethernet is better, if you can connect it.",
+      "detail": "Wi-Fi rate: {value} Mbps"
+    },
+    {
+      "id": "mac-on-ethernet",
+      "severity": "good",
+      "title": "Your Mac is on Ethernet",
+      "explanation": "That's better than Wi-Fi for streaming to the headset."
+    },
+    {
+      "id": "headset-m2",
+      "severity": "info",
+      "title": "Your headset has no 120 Hz mode",
+      "explanation": "Hz is how many times a second the display updates, and fps is how many new pictures a game sends each second. So 60 fps can't be perfectly even here. The smoothness test shows how it looks to you."
+    },
+    {
+      "id": "headset-m5",
+      "severity": "info",
+      "title": "Your headset can try 120 Hz",
+      "explanation": "Hz is how many times a second the display updates. Try it in the smoothness test. If it takes effect, a game at 60 pictures a second can look perfectly even."
+    },
+    {
+      "id": "headset-unknown",
+      "severity": "info",
+      "title": "This is a Vision Pro this app doesn't know yet",
+      "explanation": "Everything else still works. Some advice about your model may be missing."
+    },
+    {
+      "id": "headset-simulator",
+      "severity": "info",
+      "title": "This is the simulator",
+      "explanation": "Results here don't reflect a real headset."
+    },
+    {
+      "id": "encode-good",
+      "severity": "good",
+      "title": "This Mac is fast enough to send 4K60",
+      "explanation": "You don't need a new Mac for this.",
+      "detail": "Slowest frames took {value} ms"
+    },
+    {
+      "id": "encode-failing",
+      "severity": "warning",
+      "title": "This Mac can't quite keep up with 4K60",
+      "explanation": "Try 1440p instead. It has far fewer pixels to send.",
+      "detail": "Slowest frames took {value} ms"
+    },
+    {
+      "id": "encode-failing-1080",
+      "severity": "warning",
+      "title": "This Mac couldn't keep up, even at 1080p",
+      "explanation": "Close other heavy apps and run the test again. Other work on the Mac affects the result.",
+      "detail": "Slowest frames took {value} ms"
+    },
+    {
+      "id": "network-4k",
+      "severity": "good",
+      "title": "Your Wi-Fi can carry a 4K stream",
+      "explanation": "Even its slowest second was fast enough.",
+      "detail": "Slowest second: {value} Mbps"
+    },
+    {
+      "id": "network-1080p",
+      "severity": "info",
+      "title": "Your Wi-Fi can carry a 1080p stream, but not 4K",
+      "explanation": "Its slowest second was fast enough for 1080p, but not for 4K.",
+      "detail": "Slowest second: {value} Mbps"
+    },
+    {
+      "id": "network-too-slow",
+      "severity": "warning",
+      "title": "Your Wi-Fi is too slow for a stream right now",
+      "explanation": "Its slowest second wasn't fast enough, even for 1080p. Connect your Mac by Ethernet if you can, and try again.",
+      "detail": "Slowest second: {value} Mbps"
+    },
+    {
+      "id": "network-too-slow-wired",
+      "severity": "warning",
+      "title": "Your network is too slow for a stream right now",
+      "explanation": "Its slowest second wasn't fast enough, even for 1080p, and your Mac is already on Ethernet. The slow part is likely to be the Wi-Fi to your headset, so move closer to your router and try again.",
+      "detail": "Slowest second: {value} Mbps"
+    },
+    {
+      "id": "capture-slow-usb",
+      "severity": "warning",
+      "title": "Your capture card is on a slower connection",
+      "explanation": "Uncompressed 4K60 needs 10 Gbps. At this speed the card may have to compress the picture or lower the resolution. Try the supplied cable or another port.",
+      "detail": "Connected at {value} Mbps"
+    },
+    {
+      "id": "display-100hz",
+      "severity": "info",
+      "title": "Your headset is running at 100 Hz",
+      "explanation": "Mains lighting can force this.",
+      "detail": "Measured: {value} Hz",
+      "evidence": "reported"
+    },
+    {
+      "id": "thermal-hot",
+      "severity": "warning",
+      "title": "Your headset is getting hot",
+      "explanation": "Let it cool down, then run your tests again."
+    },
+    {
+      "id": "sharpness-lower-same",
+      "severity": "info",
+      "title": "A lower resolution looked the same as 4K to you",
+      "explanation": "At this screen size, {value}p looked the same as 4K. That's a rough guide, and real video may differ."
+    },
+    {
+      "id": "sharpness-4k-better",
+      "severity": "info",
+      "title": "4K looked sharper to you",
+      "explanation": "At this screen size, you could see a difference from lower resolutions. That's a rough guide, and real video may differ."
+    },
+    {
+      "id": "smoothness-120-worked",
+      "severity": "good",
+      "title": "Your headset reached 120 Hz",
+      "explanation": "That lets 60 fps run evenly.",
+      "detail": "Measured: {value} Hz"
+    },
+    {
+      "id": "smoothness-120-not-worked",
+      "severity": "info",
+      "title": "Your headset stayed below 120 Hz",
+      "explanation": "The request is only a hint, so the headset can ignore it. 60 fps may not be perfectly even.",
+      "detail": "Measured: {value} Hz"
+    }
+  ],
+  "wording": {
+    "evidence": {
+      "documented": "Apple or the maker documents this",
+      "reported": "Reported by other users, not tested yet",
+      "untested": "Not tested yet",
+      "tested": "Tested by this project"
+    },
+    "needs": {
+      "mac": "A Mac",
+      "headset": "A Vision Pro",
+      "ps5": "A PS5",
+      "xbox": "An Xbox",
+      "captureCard": "A capture card",
+      "strapGen2": "A Developer Strap, Gen 2"
+    },
+    "playTargets": {
+      "ps5": "PS5",
+      "xbox": "Xbox",
+      "macGames": "Mac games"
+    },
+    "ladderStatus": {
+      "done": "Behind you",
+      "notTried": "Not tried",
+      "youAreHere": "You are here",
+      "next": "Next",
+      "later": "Later"
+    },
+    "nextStep": {
+      "tryFirstTitle": "Try these before buying anything",
+      "tryFirstExplanation": "If you have a PS5, Portal is free to download and Sony's app is free, so you can start without buying anything. One of them may be good enough.",
+      "tryRouteTitle": "Try {value} next",
+      "tryRouteExplanation": "You don't need any more hardware for this, and it may be good enough. Cost: {value}",
+      "buyTitle": "Next to buy: {value}",
+      "allSetTitle": "You're all set",
+      "allSetExplanation": "There's nothing more you need to do or buy right now.",
+      "chooseTitle": "Choose what you want to play",
+      "chooseExplanation": "Pick PS5, Xbox or Mac games, and this app will show you the way.",
+      "askOwnTitle": "Do you have a {value}?",
+      "askOwnExplanation": "These paths need one. Say if you have one, or take it off your list.",
+      "dontHaveOne": "I don't have one",
+      "alsoTry": "Or try this, which needs no console:"
+    },
+    "ownership": {
+      "mac": "I have a Mac",
+      "headset": "I have a Vision Pro",
+      "ps5": "I have a PS5",
+      "xbox": "I have an Xbox",
+      "captureCard": "I have a capture card",
+      "strapGen2": "I have a Gen 2 strap"
+    },
+    "checkNotes": {
+      "macDisplayPassed": "Looks connected. That's a best guess from the display's name.",
+      "macDisplayNotYet": "This ticks by itself once your Mac sees the display. If you can see your Mac in the headset, it's working, even if this doesn't tick.",
+      "macDisplayNoMac": "Pair your Mac and this app can tick this for you. It works without pairing.",
+      "cardPassed": "Found.",
+      "cardNotYet": "This ticks by itself once your card appears.",
+      "pairedPassed": "Paired.",
+      "pairedNotYet": "This ticks by itself once your headset is paired."
+    },
+    "screens": {
+      "yourMac": "Your Mac",
+      "networkOfflineTitle": "Your Mac isn't on a network right now",
+      "networkOfflineMeaning": "Connect it to Wi-Fi or Ethernet so it can reach your headset.",
+      "networkUnknownBandTitle": "Your Mac is on Wi-Fi",
+      "networkUnknownBandMeaning": "This app couldn't read which Wi-Fi band it's using.",
+      "captureNoneMeaning": "You don't need one to start. Plug one in and it appears here.",
+      "captureFoundMeaning": "Found. That shows your Mac can see it, not that a picture is getting through.",
+      "capturePossibleTitle": "This might be a capture card",
+      "capturePossibleMeaning": "This app doesn't know this device. If it's a capture card, say you have one below.",
+      "captureCardExplainer": "A capture card lets your Mac or headset take the HDMI picture from a console.",
+      "strapExplainer": "The Developer Strap is a Vision Pro accessory that adds a cable connection. It's sold only to developers, so most people don't have one.",
+      "fourKExplainer": "4K60 means a 4K picture that updates 60 times a second.",
+      "encodeNotRunMeaning": "Run the encode test to see if it can send 4K60, a 4K picture that updates 60 times a second.",
+      "encodeWouldNotStart": "This Mac's video encoder wouldn't start, so the test couldn't run. Try again after closing other apps.",
+      "headsetCompanionHint": "This app has a second half. You also need Vision HDMI on your headset to pair them.",
+      "macCompanionHint": "This app has a second half. You also need Vision HDMI on your Mac to pair them.",
+      "companionLinkTitle": "Get the other app",
+      "companionNotPublished": "It isn't available to download yet.",
+      "pairingIntroNetwork": "Your Mac and headset talk over your home network, so keep them on the same network.",
+      "pairingIntroPrompt": "Your Mac will now ask if this app can find devices on your local network. Choose Allow. This app only uses it to reach your headset.",
+      "pairingCodeHelp": "Open Vision HDMI on your headset, choose this Mac, then type the code.",
+      "pairingHeadsetStepOpenMac": "Open Vision HDMI on your Mac, go to My setup and start pairing. It will show a 6-digit code.",
+      "pairingHeadsetStepNetwork": "Keep both devices on the same network.",
+      "pairingHeadsetStepPrompt": "This headset will ask to find devices on your local network. Choose Allow, so it can see your Mac.",
+      "pairingStillLooking": "Still looking. Check that your Mac is showing a code, and that both devices are on the same network.",
+      "pairingAgainHint": "If you reset pairing on your Mac or moved to a new Mac, it won't connect by itself. Pair again.",
+      "openSettings": "Open Settings",
+      "headsetNoMacMeaning": "This app works without one. Pairing lets it test the connection to your Mac and tick steps for you.",
+      "headsetAlsoNeedsMac": "These also need a Mac:",
+      "testNeedsPairing": "This test needs your Mac. Pair it first.",
+      "testNeedsMacOpen": "Open Vision HDMI on your Mac to connect, then run this test.",
+      "encodeRunsOnMac": "This test checks if your Mac can send video fast enough, so it runs there. Open Vision HDMI on your Mac and choose Tests.",
+      "sharpnessWouldNotOpen": "The test couldn't open. Close any other full-screen app, then try again.",
+      "smoothnessRateRefused": "This headset says it won't change its display rate for apps right now, so the request may have no effect.",
+      "displayRateExplainer": "Hz is how many times a second the display updates. fps is how many new pictures a game sends each second.",
+      "updateChecksMac": "Routes, steps, prices and wording can change with no app update. This checks GitHub once a day at most. It's a plain download with no account. GitHub sees your IP address, as with any web request, and nothing else about you.",
+      "updateChecksHeadset": "Routes, wording and limits can change without an app update. GitHub sees your IP address, as with any web request, and nothing else about you.",
+      "reportPageLink": "Open the report page",
+      "reportPageHint": "Paste the report into a new issue there.",
+      "ladderNeedsPS5": "All of these need a PS5.",
+      "goToMySetup": "Choose on My setup",
+      "welcomePickOne": "Pick at least one to continue."
+    },
+    "notBuiltYet": "This isn't built yet",
+    "unknownHeadset": "a Vision Pro this app doesn't know yet",
+    "simulatorHeadset": "Vision Pro simulator",
+    "guidanceUpdated": "Guidance updated {value}",
+    "guidanceBuiltIn": "Using built-in guidance",
+    "networkTestTip": "Look around during the test. Moving your head can reduce Wi-Fi speed, so this gives a truer result.",
+    "reportLeftOut": "This report leaves out your name, your iPhone and iPad, serial numbers, Wi-Fi network names and IP addresses. Check it before you share it.",
+    "linkFailures": {
+      "wrongCode": "That code didn't match. Check the code on your Mac and try again.",
+      "tooManyWrongCodes": "Too many codes didn't match, so pairing closed. Start pairing again on your Mac.",
+      "pairingTimedOut": "Pairing took too long. Start pairing again on your Mac.",
+      "pairingNotOpen": "Your Mac isn't open for pairing. Start pairing on your Mac first.",
+      "couldNotReach": "Couldn't reach the other device. Check both are on the same network.",
+      "connectionLost": "The connection dropped. Trying again.",
+      "keyRejected": "Your Mac and headset no longer match. Pair them again.",
+      "versionMismatch": "These two apps are different versions. Update both, then try again.",
+      "localNetworkDenied": "This app can't see your local network. Turn on Local Network for it in Settings.",
+      "listenerFailed": "Couldn't open a connection on this Mac. Trying again.",
+      "couldNotStartPairing": "Couldn't start pairing. Check your Mac is on Wi-Fi or Ethernet, then try again.",
+      "keyStorageFailed": "Couldn't save the pairing on this device. Try pairing again.",
+      "notConnected": "Your Mac and headset aren't connected yet.",
+      "testAlreadyRunning": "A test is already running. Wait for it to finish.",
+      "testFailed": "The test didn't finish. Check both devices are still connected, then try again."
+    },
+    "linkFailureFallback": "Something stopped the connection. Try again."
+  }
+}
