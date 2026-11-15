@@ -1,17 +1,19 @@
 {
   "schemaVersion": 1,
-  "catalogueVersion": 7,
-  "updatedOn": "2026-11-01",
+  "catalogueVersion": 60,
+  "updatedOn": "2026-11-15",
   "updateNotice": null,
-  "reportDestination": "https://github.com/chendoom/vision-hdmi-data/issues/new",
   "thresholds": {
     "mbpsFor1080p": 30,
+    "mbpsFor1440p": 50,
     "mbpsFor4K": 80,
     "frameTimeMs": 16.7,
     "forcedDisplayRateHz": 100,
     "displayRateToleranceHz": 1.5,
     "captureUsbMbpsFor4K60": 10000,
-    "encodeDroppedFramesAllowed": 2
+    "encodeDroppedFramesAllowed": 2,
+    "ethernetGoodMbps": 1000,
+    "internetGoodBusyDelayMs": 60
   },
   "networkTest": {
     "durationSeconds": 10,
@@ -25,6 +27,149 @@
     "encode": { "warmUpSeconds": 1, "measuredSeconds": 4, "frameCount": 30 }
   },
   "companionApps": { "mac": null, "headset": null },
+  "comingSoon": ["ps5", "xbox"],
+  "moreApps": [
+    {"id": "cook-captain", "name": "Cook Captain", "blurb": "Bring a whole meal together, on time.", "appStoreID": "6821398126"},
+    {"id": "flow-captain", "name": "Flow Captain", "blurb": "Turn shared plans into clear workflows.", "appStoreID": "6805037246"},
+    {"id": "wake-captain", "name": "Wake Captain", "blurb": "Agree wake-up times and check in as a family.", "appStoreID": "6824191409"}
+  ],
+  "tiers": {
+    "xbox": [
+      {
+        "id": "xbox-remote-play",
+      "diagram": {"nodes": [{"kind": "xbox"}, {"kind": "router"}, {"kind": "headset", "app": "Portal"}], "links": ["consoleNetwork", "headsetWifi"], "needMbps": 10},
+        "title": "Portal on your Vision Pro",
+        "shortTitle": "Remote Play on Vision Pro",
+        "summary": "Xbox Remote Play right on your Vision Pro. Portal isn't a Microsoft product.",
+        "quality": "Up to 1080p, as reported",
+        "cost": "Free to start",
+        "buy": "Nothing to start. Portal is free to download, but some features need a subscription.",
+        "evidence": "reported",
+        "routes": [
+          "xbox-portal"
+        ]
+      },
+      {
+        "id": "xbox-capture-mac",
+      "diagram": {"nodes": [{"kind": "xbox"}, {"kind": "captureCard"}, {"kind": "mac", "app": "A capture viewer"}, {"kind": "headset"}], "links": ["hdmi", "usbToMac", "virtualDisplay"]},
+        "title": "Capture card, your Mac and Mac Virtual Display",
+        "shortTitle": "Capture card through your Mac",
+        "summary": "The real HDMI picture rather than Remote Play, with sound.",
+        "quality": "The real HDMI picture, with sound",
+        "cost": "A capture card",
+        "buy": "A capture card.",
+        "evidence": "untested",
+        "routes": [
+          "capture-mac-display"
+        ]
+      },
+      {
+        "id": "xbox-capture-headset",
+      "diagram": {"nodes": [{"kind": "xbox"}, {"kind": "captureCard"}, {"kind": "headset", "app": "HDMI Link"}], "links": ["hdmi", "strapUSB"]},
+        "title": "Capture card straight into your Vision Pro",
+        "shortTitle": "Capture card into Vision Pro",
+        "summary": "Possibly the sharpest picture and lowest lag, but no sound in your Vision Pro.",
+        "quality": "Possibly the sharpest, no sound",
+        "cost": "Card and strap",
+        "buy": "A capture card and a Developer Strap, Gen 2.",
+        "evidence": "reported",
+        "routes": [
+          "capture-direct"
+        ]
+      },
+      {
+        "id": "xbox-cable-stream",
+      "diagram": {"nodes": [{"kind": "xbox"}, {"kind": "captureCard"}, {"kind": "mac", "app": "Vision Captain, not built yet"}, {"kind": "headset"}], "links": ["hdmi", "usbToMac", "strapCable"]},
+        "title": "Cable stream",
+        "shortTitle": "Cable stream",
+        "summary": "4K at 60 fps with almost no loss of quality, with sound. It isn't built yet.",
+        "quality": "4K at 60 fps, with sound. Coming later",
+        "cost": "Card and strap",
+        "buy": "A capture card and a Developer Strap, Gen 2.",
+        "evidence": "untested",
+        "routes": [
+          "capture-cable-stream"
+        ]
+      }
+    ],
+    "macGames": [
+      {
+        "id": "mac-wifi",
+      "diagram": {"nodes": [{"kind": "mac"}, {"kind": "headset", "app": "Mac Virtual Display"}], "links": ["virtualDisplay"]},
+        "title": "Mac Virtual Display over Wi-Fi",
+        "shortTitle": "Mac Virtual Display over Wi-Fi",
+        "summary": "Your Mac as a huge screen in your Vision Pro, with its sound.",
+        "quality": "As sharp as your Mac sends, with its sound",
+        "cost": "Free",
+        "buy": "Nothing. It's part of your Mac and Vision Pro.",
+        "evidence": "documented",
+        "routes": [
+          "mac-games-virtual-display"
+        ]
+      },
+      {
+        "id": "mac-cable",
+      "diagram": {"nodes": [{"kind": "mac"}, {"kind": "headset", "app": "Mac Virtual Display"}], "links": ["strapCable"]},
+        "title": "Mac Virtual Display over a cable",
+        "shortTitle": "Mac Virtual Display over a cable",
+        "summary": "The same, over a Developer Strap's cable instead of Wi-Fi.",
+        "quality": "Reported sharper, with very low lag",
+        "cost": "Developer Strap",
+        "buy": "A Developer Strap, Gen 2.",
+        "evidence": "reported",
+        "routes": [
+          "virtual-display-cable"
+        ]
+      }
+    ],
+    "geforceNow": [
+      {
+        "id": "gfn-720p",
+      "diagram": {"nodes": [{"kind": "cloud"}, {"kind": "router"}, {"kind": "headset", "app": "Safari"}], "links": ["internet", "headsetWifi"], "needMbps": 15},
+        "title": "720p at 60 fps",
+        "summary": "NVIDIA asks for 15 Mbps.",
+        "quality": "A softer picture",
+        "cost": "A membership",
+        "buy": "A GeForce NOW membership.",
+        "evidence": "documented",
+        "routes": [
+          "geforce-now",
+          "geforce-now-wired"
+        ],
+        "minNetworkMbps": 15
+      },
+      {
+        "id": "gfn-1080p",
+      "diagram": {"nodes": [{"kind": "cloud"}, {"kind": "router"}, {"kind": "headset", "app": "Safari"}], "links": ["internet", "headsetWifi"], "needMbps": 25},
+        "title": "1080p at 60 fps",
+        "summary": "NVIDIA asks for 25 Mbps.",
+        "quality": "A sharp picture",
+        "cost": "A membership",
+        "buy": "A GeForce NOW membership.",
+        "evidence": "documented",
+        "routes": [
+          "geforce-now",
+          "geforce-now-wired"
+        ],
+        "minNetworkMbps": 25
+      },
+      {
+        "id": "gfn-4k90",
+      "diagram": {"nodes": [{"kind": "cloud"}, {"kind": "router"}, {"kind": "headset", "app": "Safari"}], "links": ["internet", "headsetWifi"], "needMbps": 55},
+        "title": "4K at 90 fps",
+        "summary": "NVIDIA asks for 55 Mbps, and the Ultimate membership. It has to be turned on by hand.",
+        "quality": "The sharpest picture",
+        "cost": "Ultimate membership",
+        "buy": "The GeForce NOW Ultimate membership.",
+        "evidence": "documented",
+        "routes": [
+          "geforce-now",
+          "geforce-now-wired"
+        ],
+        "minNetworkMbps": 55
+      }
+    ]
+  },
   "headsets": [
     { "identifier": "RealityDevice14,1", "model": "m2", "name": "Vision Pro (M2)" },
     { "identifier": "RealityDevice17,1", "model": "m5", "name": "Vision Pro (M5)" }
@@ -33,12 +178,19 @@
     "Mac16,13": "MacBook Air (15-inch, M4)"
   },
   "macVirtualDisplayNames": ["Vision", "Sidecar Display"],
-  "reportDisplayWords": [
-    "Apple", "Mac", "Vision", "Pro", "Virtual", "Sidecar", "Display", "(AirPlay)", "AirPlay",
-    "Built-in", "Retina", "Liquid", "XDR", "Studio", "Thunderbolt", "Cinema", "LCD", "LED", "Color", "Monitor", "TV", "Television",
-    "HDMI", "DisplayPort", "USB-C", "HDR", "4K", "5K", "6K", "8K",
-    "LG", "UltraFine", "UltraGear", "Dell", "Samsung", "BenQ", "ASUS", "Acer", "HP", "Lenovo", "Sony", "Philips"
-  ],
+  "strap": {
+    "vendorID": 1452,
+    "usbNames": ["Vision Pro"],
+    "usbNotNames": ["Battery"],
+    "cableInterfacePrefixes": ["anri"],
+    "usb4NamePrefixes": ["RealityDevice"],
+    "wifiInterfacePrefixes": ["llw", "awdl"],
+    "slowLinkMbps": 480,
+    "versions": [
+      { "productID": 30727, "kind": "gen2" }
+    ],
+    "cableMakers": { "1452": "Apple", "10522": "Anker" }
+  },
   "captureCards": {
     "known": [
       {
@@ -67,27 +219,47 @@
   "routes": [
     {
       "id": "mac-games-virtual-display",
+      "controller": {
+        "to": "mac",
+        "by": "Bluetooth or USB"
+      },
+      "play": {"steps": ["If Mac Virtual Display isn't showing, look at your Mac in your Vision Pro and tap Connect above it.", "On your Mac, open your game: in Steam, the Games app, or the game's own app.", "Pick up your controller and play."], "macApps": ["com.valvesoftware.steam", "com.apple.games", "com.epicgames.EpicGamesLauncher"]},
       "title": "Mac Virtual Display",
-      "summary": "Show your Mac as a huge screen in the headset and play Mac games on it. It's built in, so there's nothing to install.",
+      "summary": "Show your Mac as a huge screen in your Vision Pro and play Mac games on it. It's built in, so there's nothing to install.",
       "sources": ["macGames"],
       "level": 0,
       "kind": "guide",
       "needs": ["mac", "headset"],
       "picture": "The standard size goes up to 5K. Wide and ultrawide sizes are also available.",
-      "sound": "Mac sound plays in the headset. System sounds stay on the Mac.",
+      "sound": "Mac sound plays in your Vision Pro. System sounds stay on the Mac.",
       "lag": "No published figure. Try it and see how it feels.",
-      "cost": "Free. It's part of your Mac and headset.",
+      "cost": "Free. It's part of your Mac and Vision Pro.",
       "evidence": "documented",
       "warnings": [],
       "steps": [
-        { "text": "Sign in to the same Apple Account on your Mac and headset, with two-factor authentication on.", "check": "askPerson" },
-        { "text": "Turn on iCloud Keychain on both.", "check": "askPerson" },
-        { "text": "Turn on Wi-Fi and Bluetooth on both.", "check": "askPerson" },
-        { "text": "Keep your Mac within 10 metres of the headset.", "check": "askPerson" },
-        { "text": "Make sure neither is sharing its internet connection.", "check": "askPerson" },
-        { "text": "Wearing the headset, look at your Mac, then select Connect. If Connect doesn't appear, go back over the steps above.", "check": "macVirtualDisplayActive" },
-        { "text": "Open your game on your Mac. It shows on the big screen in the headset, and its sound plays there too." },
+        { "text": "Make sure this Mac is showing in your Vision Pro. If it isn't, look at your Mac while wearing your Vision Pro, then tap Connect above it.", "check": "macVirtualDisplayActive", "place": "headset" },
+        { "text": "Open your game on your Mac. It shows on the big screen in your Vision Pro, and its sound plays there too.", "place": "mac" },
         { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "fit": [
+        {
+          "virtualDisplayShowing": true,
+          "isPerfect": true,
+          "short": "Ready now",
+          "text": "Ready now: Mac Virtual Display is working on your setup."
+        },
+        {
+          "mark": "waiting",
+          "short": "Ready once your Vision Pro shows this Mac",
+          "text": "Ready once Mac Virtual Display shows this Mac in your Vision Pro."
+        }
+      ],
+      "bestSettings": [
+        {
+          "place": "headset",
+          "short": "Use Mac Virtual Display's Standard size",
+          "text": "Use Mac Virtual Display's Standard size for most games. It's 16:9, the shape most games are made for. Wide and Ultrawide only help games made for wider screens, and others show black bars at the sides."
+        }
       ],
       "sourcesOfClaim": [
         "https://support.apple.com/en-us/118521",
@@ -96,8 +268,13 @@
     },
     {
       "id": "ps5-portal",
+      "controller": {
+        "to": "headset",
+        "by": "Bluetooth"
+      },
+      "play": {"startsOn": "headset", "steps": ["Turn on your PS5, or wake it with the PS button.", "Open Portal and choose your PS5.", "Start a game on your PS5 and play."]},
       "title": "Portal",
-      "summary": "An app that plays your PS5 right on the headset, on a large curved screen. It uses Remote Play, which streams your PS5 over your network.",
+      "summary": "An app that plays your PS5 right on your Vision Pro, on a large curved screen. It uses Remote Play, which streams your PS5 over your network.",
       "sources": ["ps5"],
       "level": 1,
       "kind": "guide",
@@ -109,13 +286,44 @@
       "evidence": "reported",
       "warnings": [
         "Portal isn't a Sony product.",
-        "A review warned that using 3D and Super Frame Rate together crashed the headset."
+        "A review warned that using 3D and Super Frame Rate together crashed the Vision Pro."
       ],
       "steps": [
-        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson" },
-        { "text": "Install Portal on your headset.", "link": "https://portalgaming.app", "check": "askPerson" },
-        { "text": "Follow Portal's own steps to connect to your PS5.", "check": "askPerson" },
+        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson", "place": "console" },
+        { "text": "Install Portal on your Vision Pro.", "link": "https://apps.apple.com/app/id6737148404", "check": "askPerson", "place": "headset" },
+        { "text": "Follow Portal's own steps to connect to your PS5.", "check": "askPerson", "place": "headset" },
         { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "fit": [
+        {
+          "minNetworkMbps": 15,
+          "isPerfect": true,
+          "short": "Fits your Wi-Fi",
+          "text": "Fits your Wi-Fi. At its slowest your Wi-Fi gave {value} Mbps, and Sony asks for 15. Others report Remote Play goes up to 1080p."
+        },
+        {
+          "belowNetworkMbps": 15,
+          "short": "Your Wi-Fi may be too slow",
+          "text": "Your Wi-Fi may be too slow for Remote Play at its best. At its slowest it gave {value} Mbps, and Sony asks for 15, so expect a softer picture."
+        },
+        {
+          "noNetworkResult": true,
+          "mark": "waiting",
+          "short": "Test your Wi-Fi to see",
+          "text": "Test the Wi-Fi to your Vision Pro to see how well this suits your network."
+        }
+      ],
+      "bestSettings": [
+        {
+          "place": "headset",
+          "short": "Turn on Super Resolution in Portal",
+          "text": "In Portal's settings, turn on Super Resolution. Portal says it sharpens the picture to 4K on the Vision Pro itself, so it needs nothing more from your network."
+        },
+        {
+          "place": "headset",
+          "short": "In 3D, leave Super Frame Rate off",
+          "text": "If you play in 3D, leave Super Frame Rate off. A review found that 3D and Super Frame Rate together crashed the Vision Pro."
+        }
       ],
       "sourcesOfClaim": [
         "https://portalgaming.app",
@@ -125,8 +333,13 @@
     },
     {
       "id": "ps5-asobi",
+      "controller": {
+        "to": "headset",
+        "by": "Bluetooth"
+      },
+      "play": {"startsOn": "headset", "steps": ["Turn on your PS5, or wake it with the PS button.", "Open Asobi and choose your PS5.", "Start a game on your PS5 and play."]},
       "title": "Asobi",
-      "summary": "Another app that plays your PS5 on the headset, using Remote Play.",
+      "summary": "Another app that plays your PS5 on your Vision Pro, using Remote Play.",
       "sources": ["ps5"],
       "level": 1,
       "kind": "guide",
@@ -138,15 +351,39 @@
       "evidence": "reported",
       "warnings": ["Asobi isn't affiliated with Sony."],
       "steps": [
-        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson" },
-        { "text": "Install Asobi on your headset.", "link": "https://asobiapp.com", "check": "askPerson" },
-        { "text": "Follow Asobi's own steps to connect to your PS5.", "check": "askPerson" },
+        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson", "place": "console" },
+        { "text": "Install Asobi on your Vision Pro.", "link": "https://asobiapp.com", "check": "askPerson", "place": "headset" },
+        { "text": "Follow Asobi's own steps to connect to your PS5.", "check": "askPerson", "place": "headset" },
         { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "fit": [
+        {
+          "minNetworkMbps": 15,
+          "isPerfect": true,
+          "short": "Fits your Wi-Fi",
+          "text": "Fits your Wi-Fi. At its slowest your Wi-Fi gave {value} Mbps, and Sony asks for 15. Others report Remote Play goes up to 1080p."
+        },
+        {
+          "belowNetworkMbps": 15,
+          "short": "Your Wi-Fi may be too slow",
+          "text": "Your Wi-Fi may be too slow for Remote Play at its best. At its slowest it gave {value} Mbps, and Sony asks for 15, so expect a softer picture."
+        },
+        {
+          "noNetworkResult": true,
+          "mark": "waiting",
+          "short": "Test your Wi-Fi to see",
+          "text": "Test the Wi-Fi to your Vision Pro to see how well this suits your network."
+        }
       ],
       "sourcesOfClaim": ["https://asobiapp.com"]
     },
     {
       "id": "ps5-sony-mac",
+      "controller": {
+        "to": "mac",
+        "by": "USB"
+      },
+      "play": {"steps": ["Turn on your PS5, or wake it with the PS button.", "On your Mac, open PS Remote Play and choose your PS5.", "If Mac Virtual Display isn't showing, look at your Mac in your Vision Pro and tap Connect above it.", "Start a game on your PS5 and play."], "macApps": ["com.playstation.RemotePlay"]},
       "title": "Sony's PS Remote Play on your Mac",
       "summary": "Sony's own app runs on your Mac, and you see it on Mac Virtual Display. It's official and free.",
       "sources": ["ps5"],
@@ -154,30 +391,66 @@
       "kind": "guide",
       "needs": ["mac", "headset", "ps5"],
       "picture": "A Remote Play stream shown on Mac Virtual Display. Not tested yet.",
-      "sound": "Should play in the headset through Mac Virtual Display. Not tested yet.",
+      "sound": "Should play in your Vision Pro through Mac Virtual Display. Not tested yet.",
       "lag": "Expect more lag, because the stream passes through the Mac.",
       "cost": "Free.",
       "evidence": "reported",
       "evidenceNote": "Sony documents its own app. Using it with Mac Virtual Display isn't tested yet.",
       "warnings": [
-        "Sony's page lists macOS up to Tahoe. macOS 27 isn't listed yet, so it may not work there.",
-        "Sony documents its own part. The whole setup with Mac Virtual Display hasn't been tested yet."
+        "Sony's page lists macOS up to Tahoe. macOS 27 isn't listed yet, so it may not work there."
       ],
       "steps": [
-        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson" },
-        { "text": "To start from rest mode, go to Settings > System > Power Saving > Features Available in Rest Mode. Turn on Stay Connected to the Internet and Enable Turning On PS5 from Network.", "check": "askPerson" },
-        { "text": "Install PS Remote Play on your Mac.", "link": "https://remoteplay.dl.playstation.net/remoteplay/lang/en/1100002.html", "check": "askPerson" },
-        { "text": "Connect your controller to the Mac by USB.", "check": "askPerson" },
-        { "text": "Sign in with the same account as your PS5.", "check": "askPerson" },
-        { "text": "Wearing the headset, look at your Mac, then select Connect.", "check": "macVirtualDisplayActive" },
+        { "text": "On your PS5, go to Settings > System > Remote Play and turn on Enable Remote Play.", "check": "askPerson", "place": "console" },
+        { "text": "To start from rest mode, go to Settings > System > Power Saving > Features Available in Rest Mode. Turn on Stay Connected to the Internet and Enable Turning On PS5 from Network.", "check": "askPerson", "place": "console" },
+        { "text": "Install PS Remote Play on your Mac.", "link": "https://remoteplay.dl.playstation.net/remoteplay/lang/en/1100002.html", "check": "askPerson", "place": "mac" },
+        { "text": "Connect your controller to the Mac by USB.", "check": "askPerson", "place": "mac" },
+        { "text": "Sign in with the same account as your PS5.", "check": "askPerson", "place": "mac" },
+        { "text": "Wearing your Vision Pro, look at your Mac, then tap Connect above it.", "check": "macVirtualDisplayActive", "place": "headset" },
         { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "fit": [
+        {
+          "minNetworkMbps": 15,
+          "short": "Fits your Wi-Fi, with more lag",
+          "text": "Fits your Wi-Fi, with more lag. At its slowest your Wi-Fi gave {value} Mbps, and Sony asks for 15. The stream goes through your Mac, so expect more lag than with Portal."
+        },
+        {
+          "belowNetworkMbps": 15,
+          "short": "Your Wi-Fi may be too slow, and more lag",
+          "text": "Your Wi-Fi may be too slow. At its slowest it gave {value} Mbps, under the 15 Sony asks for. The stream also goes through your Mac, so expect more lag than with Portal."
+        },
+        {
+          "noNetworkResult": true,
+          "mark": "waiting",
+          "short": "Test your Wi-Fi to see",
+          "text": "Test the Wi-Fi to your Vision Pro to see how well this suits your network."
+        }
+      ],
+      "bestSettings": [
+        {
+          "place": "mac",
+          "minNetworkMbps": 15,
+          "short": "Choose PS Remote Play's highest quality",
+          "text": "In PS Remote Play's settings on this Mac, choose the highest resolution and frame rate it offers."
+        },
+        {
+          "place": "mac",
+          "belowNetworkMbps": 15,
+          "short": "Choose a lower resolution in PS Remote Play",
+          "text": "In PS Remote Play's settings on this Mac, choose a lower resolution. At its slowest your Wi-Fi gave {value} Mbps, under the 15 Sony asks for."
+        }
       ],
       "sourcesOfClaim": ["https://remoteplay.dl.playstation.net/remoteplay/lang/en/1100002.html"]
     },
     {
       "id": "xbox-portal",
+      "controller": {
+        "to": "headset",
+        "by": "Bluetooth"
+      },
+      "play": {"startsOn": "headset", "steps": ["Turn on your Xbox, or wake it with the Xbox button.", "Open Portal for Xbox and choose your Xbox.", "Start a game on your Xbox and play."]},
       "title": "Portal for Xbox",
-      "summary": "Portal also lists Xbox Remote Play on the headset.",
+      "summary": "Portal also lists Xbox Remote Play on your Vision Pro.",
       "sources": ["xbox"],
       "level": 1,
       "kind": "guide",
@@ -190,14 +463,254 @@
       "evidenceNote": "Portal's maker lists this. Not tested yet.",
       "warnings": [],
       "steps": [
-        { "text": "Install Portal on your headset.", "link": "https://portalgaming.app", "check": "askPerson" },
-        { "text": "Follow Portal's own steps to connect to your Xbox.", "check": "askPerson" },
+        { "text": "Install Portal on your Vision Pro.", "link": "https://apps.apple.com/app/id6737148404", "check": "askPerson", "place": "headset" },
+        { "text": "Follow Portal's own steps to connect to your Xbox.", "check": "askPerson", "place": "headset" },
         { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "fit": [
+        {
+          "minNetworkMbps": 10,
+          "mark": "reported",
+          "short": "Should fit. Not tested here yet",
+          "text": "Should fit your Wi-Fi. At its slowest it gave {value} Mbps, and others report Xbox Remote Play needs about 10. Not tested here yet."
+        },
+        {
+          "belowNetworkMbps": 10,
+          "short": "Your Wi-Fi may be too slow",
+          "text": "Your Wi-Fi may be too slow. At its slowest it gave {value} Mbps, and others report Xbox Remote Play needs about 10."
+        },
+        {
+          "noNetworkResult": true,
+          "mark": "waiting",
+          "short": "Test your Wi-Fi to see",
+          "text": "Test the Wi-Fi to your Vision Pro to see how well this suits your network."
+        }
+      ],
+      "bestSettings": [
+        {
+          "place": "headset",
+          "short": "Turn on Super Resolution in Portal",
+          "text": "In Portal's settings, turn on Super Resolution. Portal says it sharpens the picture to 4K on the Vision Pro itself, so it needs nothing more from your network."
+        }
       ],
       "sourcesOfClaim": ["https://portalgaming.app", "https://apps.apple.com/app/id6737148404"]
     },
     {
+      "id": "geforce-now",
+      "controller": {
+        "to": "headset",
+        "by": "Bluetooth"
+      },
+      "play": {"startsOn": "headset", "steps": ["Tap Open GeForce NOW below. It opens play.geforcenow.com in Safari.", "Sign in, choose a game and press Play.", "Play with your controller."], "link": {"title": "Open GeForce NOW", "url": "https://play.geforcenow.com"}},
+      "title": "GeForce NOW in Safari",
+      "summary": "NVIDIA's cloud gaming service plays PC games you own, streamed to Safari on your Vision Pro. Nothing runs on your Mac.",
+      "sources": [
+        "geforceNow"
+      ],
+      "level": 1,
+      "kind": "guide",
+      "needs": [
+        "headset"
+      ],
+      "picture": "Up to 4K at 90 fps on the Ultimate membership, if your network carries 55 Mbps. 1080p at 60 fps needs 25 Mbps.",
+      "sound": "Plays in your Vision Pro.",
+      "lag": "Depends on how far you are from NVIDIA's servers. NVIDIA needs under 80 ms and recommends under 40 ms.",
+      "cost": "Needs a GeForce NOW membership, and 4K at 90 fps needs Ultimate. Check NVIDIA's site for prices.",
+      "evidence": "documented",
+      "warnings": [
+        "Hand gestures don't work while streaming, so you need a game controller.",
+        "It streams over the internet, so your internet connection matters as well as your Wi-Fi. This app's network test only measures your Wi-Fi."
+      ],
+      "steps": [
+        {
+          "text": "Pair a game controller with your Vision Pro in Settings > Bluetooth.",
+          "check": "askPerson",
+          "place": "headset"
+        },
+        {
+          "text": "In Safari on your Vision Pro, go to play.geforcenow.com and sign in.",
+          "link": "https://play.geforcenow.com",
+          "check": "askPerson",
+          "place": "headset"
+        },
+        {
+          "text": "Play for a while, then come back and say if it was good enough."
+        }
+      ],
+      "fit": [
+        {
+          "minNetworkMbps": 55,
+          "isPerfect": true,
+          "short": "4K at 90 fps fits your Wi-Fi",
+          "text": "Fits your Wi-Fi at GeForce NOW's best, 4K at 90 fps. At its slowest your Wi-Fi gave {value} Mbps, and NVIDIA asks for 55. It needs the Ultimate membership."
+        },
+        {
+          "minNetworkMbps": 25,
+          "short": "1080p, not 4K",
+          "text": "Your Wi-Fi carries 1080p at 60 fps, not 4K. At its slowest it gave {value} Mbps. NVIDIA asks for 25 for 1080p, and 55 for 4K at 90 fps."
+        },
+        {
+          "belowNetworkMbps": 25,
+          "short": "Your Wi-Fi may be too slow for 1080p",
+          "text": "Your Wi-Fi may be too slow for 1080p. At its slowest it gave {value} Mbps, and NVIDIA asks for 25 for 1080p at 60 fps, so expect a softer picture."
+        },
+        {
+          "noNetworkResult": true,
+          "mark": "waiting",
+          "short": "Test your Wi-Fi to see",
+          "text": "Test the Wi-Fi to your Vision Pro to see how well this suits your network."
+        }
+      ],
+      "bestSettings": [
+        {
+          "minNetworkMbps": 55,
+          "place": "headset",
+          "short": "Choose 4K at 90 fps in GeForce NOW",
+          "text": "In GeForce NOW's streaming settings, choose 4K and 90 fps. NVIDIA says you have to turn these on by hand, and they need the Ultimate membership."
+        },
+        {
+          "minNetworkMbps": 25,
+          "belowNetworkMbps": 55,
+          "place": "headset",
+          "short": "Choose 1080p at 60 fps in GeForce NOW",
+          "text": "In GeForce NOW's streaming settings, choose 1080p at 60 fps. At its slowest your Wi-Fi gave {value} Mbps, short of the 55 that 4K at 90 fps needs."
+        },
+        {
+          "belowNetworkMbps": 25,
+          "place": "headset",
+          "short": "Choose 720p at 60 fps in GeForce NOW",
+          "text": "In GeForce NOW's streaming settings, choose 720p at 60 fps, which NVIDIA says needs 15 Mbps. At its slowest your Wi-Fi gave {value} Mbps."
+        },
+        {
+          "noNetworkResult": true,
+          "short": "Test the Wi-Fi first",
+          "text": "Test the Wi-Fi to your Vision Pro first, so this can suggest the right quality for your network."
+        }
+      ],
+      "sourcesOfClaim": [
+        "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+        "https://nvidia.custhelp.com/app/answers/detail/a_id/5607/~/how-do-i-set-up-geforce-now-on-my-apple-vision-pro-headset",
+        "https://www.macstories.net/news/nvidia-geforce-now-adds-4k-90-fps-game-streaming-on-apple-vision-pro/"
+      ]
+    },
+    {
+      "id": "geforce-now-wired",
+      "controller": {
+        "to": "headset",
+        "by": "Bluetooth"
+      },
+      "play": {"startsOn": "headset", "steps": ["Tap Open GeForce NOW below. It opens play.geforcenow.com in Safari.", "Sign in, choose a game and press Play.", "Play with your controller."], "link": {"title": "Open GeForce NOW", "url": "https://play.geforcenow.com"}},
+      "title": "GeForce NOW in Safari, wired",
+      "summary": "The same GeForce NOW in Safari, with a network cable to your Vision Pro instead of Wi-Fi: a USB Ethernet adapter in your Developer Strap, cabled to your router. Nothing runs on your Mac.",
+      "sources": [
+        "geforceNow"
+      ],
+      "level": 3,
+      "kind": "guide",
+      "needs": [
+        "headset",
+        "strapGen2"
+      ],
+      "diagram": {"nodes": [{"kind": "cloud"}, {"kind": "router"}, {"kind": "headset", "app": "Safari"}], "links": ["internet", "headsetEthernet"]},
+      "picture": "The same as over Wi-Fi: up to 4K at 90 fps on the Ultimate membership.",
+      "sound": "Plays in your Vision Pro.",
+      "lag": "A cable has none of Wi-Fi's dropouts and spikes. The rest depends on how far you are from NVIDIA's servers. NVIDIA needs under 80 ms and recommends under 40 ms.",
+      "cost": "Needs a GeForce NOW membership, a Developer Strap and a USB Ethernet adapter. 4K at 90 fps needs Ultimate.",
+      "evidence": "reported",
+      "evidenceNote": "One strap owner reports a gigabit adapter in a Gen 2 strap working on visionOS 26. Not tested here.",
+      "warnings": [
+        "The strap has one USB-C port. While the adapter is in it, the strap isn't cabled to your Mac, so Mac Virtual Display goes over Wi-Fi.",
+        "A plain gigabit adapter is the safest choice. Before visionOS 26, a 2.5 Gb adapter wasn't recognised.",
+        "Hand gestures don't work while streaming, so you need a game controller."
+      ],
+      "steps": [
+        {
+          "text": "Unplug the strap's cable from your Mac. Plug a USB Ethernet adapter into the strap's USB-C port, with an Ethernet cable from it to your router.",
+          "check": "headsetOnEthernet",
+          "place": "headset"
+        },
+        {
+          "text": "Pair a game controller with your Vision Pro in Settings > Bluetooth.",
+          "check": "askPerson",
+          "place": "headset"
+        },
+        {
+          "text": "In Safari on your Vision Pro, go to play.geforcenow.com and sign in.",
+          "link": "https://play.geforcenow.com",
+          "check": "askPerson",
+          "place": "headset"
+        },
+        {
+          "text": "Play for a while, then come back and say if it was good enough."
+        }
+      ],
+      "fit": [
+        {
+          "headsetOnEthernet": false,
+          "mark": "waiting",
+          "short": "Plug the adapter into the strap",
+          "text": "Your Vision Pro isn't on Ethernet yet. Once the adapter is in the strap, test the connection to your Vision Pro again to measure the cable."
+        },
+        {
+          "minNetworkMbps": 55,
+          "isPerfect": true,
+          "short": "4K at 90 fps fits your cable",
+          "text": "Fits the cable at GeForce NOW's best, 4K at 90 fps. At its slowest it gave {value} Mbps, and NVIDIA asks for 55. It needs the Ultimate membership."
+        },
+        {
+          "minNetworkMbps": 25,
+          "short": "1080p, not 4K",
+          "text": "The cable carried 1080p at 60 fps, not 4K. At its slowest it gave {value} Mbps. NVIDIA asks for 25 for 1080p, and 55 for 4K at 90 fps."
+        },
+        {
+          "belowNetworkMbps": 25,
+          "short": "Slower than a cable should be",
+          "text": "At its slowest the cable gave only {value} Mbps, and NVIDIA asks for 25 for 1080p. Try another adapter, or check the cable to your router."
+        },
+        {
+          "noNetworkResult": true,
+          "mark": "waiting",
+          "short": "Run the network test with the cable",
+          "text": "Test the connection to your Vision Pro with the cable plugged in, to see how well it carries GeForce NOW."
+        }
+      ],
+      "bestSettings": [
+        {
+          "minNetworkMbps": 55,
+          "place": "headset",
+          "short": "Choose 4K at 90 fps in GeForce NOW",
+          "text": "In GeForce NOW's streaming settings, choose 4K and 90 fps. NVIDIA says you have to turn these on by hand, and they need the Ultimate membership."
+        },
+        {
+          "minNetworkMbps": 25,
+          "belowNetworkMbps": 55,
+          "place": "headset",
+          "short": "Choose 1080p at 60 fps in GeForce NOW",
+          "text": "In GeForce NOW's streaming settings, choose 1080p at 60 fps. At its slowest the cable gave {value} Mbps, short of the 55 that 4K at 90 fps needs."
+        },
+        {
+          "belowNetworkMbps": 25,
+          "place": "headset",
+          "short": "Choose 720p at 60 fps in GeForce NOW",
+          "text": "In GeForce NOW's streaming settings, choose 720p at 60 fps, which NVIDIA says needs 15 Mbps. At its slowest the cable gave {value} Mbps."
+        },
+        {
+          "noNetworkResult": true,
+          "short": "Test with the cable plugged in",
+          "text": "Test the connection to your Vision Pro with the cable plugged in, so this can suggest the right quality."
+        }
+      ],
+      "sourcesOfClaim": [
+        "https://www.nvidia.com/en-us/geforce-now/system-reqs/",
+        "https://www.reddit.com/r/VisionPro/comments/1oe3znc/just_tested_developer_strap_2nd_gen_with_apple/"
+      ]
+    },
+    {
       "id": "capture-mac-display",
+      "controller": {
+        "to": "console",
+        "by": "Wireless"
+      },
       "title": "Capture card through your Mac",
       "summary": "Your console plugs into a capture card on your Mac. A viewer app shows it full screen, and you see that on Mac Virtual Display.",
       "sources": ["ps5", "xbox"],
@@ -205,7 +718,7 @@
       "kind": "guide",
       "needs": ["mac", "headset", "captureCard"],
       "picture": "The real HDMI signal rather than Remote Play. Not tested yet.",
-      "sound": "Should play in the headset through Mac Virtual Display. Not tested yet.",
+      "sound": "Should play in your Vision Pro through Mac Virtual Display. Not tested yet.",
       "lag": "Not tested yet.",
       "cost": "Needs a capture card. The viewer app may cost money.",
       "evidence": "untested",
@@ -213,10 +726,10 @@
         "With HDCP off, Netflix and similar apps on the PS5 won't work until you turn it back on."
       ],
       "steps": [
-        { "text": "On a PS5, plug it straight into a TV. Then go to Settings > System > HDMI and turn off Enable HDCP. HDCP is copy protection, and a capture card can't show a picture while it's on.", "check": "askPerson" },
-        { "text": "Plug your console into the capture card, and the capture card into your Mac.", "check": "captureCardPresent" },
-        { "text": "Open a capture viewer on your Mac, such as Console Link, and make it full screen. This app doesn't have its own viewer yet.", "link": "https://apps.apple.com/py/app/console-link/id6448843682", "check": "askPerson" },
-        { "text": "Wearing the headset, look at your Mac, then select Connect.", "check": "macVirtualDisplayActive" },
+        { "text": "On a PS5, plug it straight into a TV. Then go to Settings > System > HDMI and turn off Enable HDCP. HDCP is copy protection, and a capture card can't show a picture while it's on.", "check": "askPerson", "place": "console" },
+        { "text": "Plug your console into the capture card, and the capture card into your Mac.", "check": "captureCardPresent", "place": "mac" },
+        { "text": "Open a capture viewer on your Mac, such as Console Link, and make it full screen. This app doesn't have its own viewer yet.", "link": "https://apps.apple.com/py/app/console-link/id6448843682", "check": "askPerson", "place": "mac" },
+        { "text": "Wearing your Vision Pro, look at your Mac, then tap Connect above it.", "check": "macVirtualDisplayActive", "place": "headset" },
         { "text": "Play for a while, then come back and say if it was good enough." }
       ],
       "sourcesOfClaim": [
@@ -228,6 +741,11 @@
     },
     {
       "id": "virtual-display-cable",
+      "controller": {
+        "to": "mac",
+        "by": "Bluetooth or USB"
+      },
+      "play": {"steps": ["If Mac Virtual Display isn't showing, look at your Mac in your Vision Pro and tap Connect above it.", "On your Mac, open your game: in Steam, the Games app, or the game's own app.", "Pick up your controller and play."], "macApps": ["com.valvesoftware.steam", "com.apple.games", "com.epicgames.EpicGamesLauncher"]},
       "title": "Mac Virtual Display by cable",
       "summary": "Mac Virtual Display over a Developer Strap cable instead of Wi-Fi.",
       "sources": ["macGames"],
@@ -241,36 +759,86 @@
       "evidence": "reported",
       "warnings": [],
       "steps": [
-        { "text": "Connect the Developer Strap to your headset, and its cable to your Mac.", "check": "askPerson" },
-        { "text": "Wearing the headset, look at your Mac, then select Connect.", "check": "macVirtualDisplayActive" }
+        { "text": "Connect the Developer Strap to your Vision Pro, and its cable to this Mac. A USB 3 or Thunderbolt cable is fastest. Many charging cables only carry USB 2.", "check": "strapConnected", "place": "both" },
+        { "text": "Wearing your Vision Pro, look at your Mac, then tap Connect above it.", "check": "virtualDisplayOverCable", "place": "headset" },
+        { "text": "Open your game on your Mac. It shows on the big screen in your Vision Pro, and its sound plays there too.", "place": "mac" },
+        { "text": "Play for a while, then come back and say if it was good enough." }
+      ],
+      "fit": [
+        {
+          "virtualDisplayOverCable": true,
+          "strapSlow": true,
+          "short": "On the cable, but at USB 2 speed",
+          "text": "Mac Virtual Display goes over the strap's cable, but at USB 2 speed. A faster cable can carry far more."
+        },
+        {
+          "virtualDisplayOverCable": true,
+          "isPerfect": true,
+          "short": "Ready now, on the cable",
+          "text": "Ready now: Mac Virtual Display goes over the strap's cable."
+        },
+        {
+          "virtualDisplayShowing": true,
+          "strapOnMac": false,
+          "short": "Showing over Wi-Fi: the strap's cable isn't plugged in",
+          "text": "Mac Virtual Display is showing, but over Wi-Fi, because the strap's cable isn't plugged into this Mac."
+        },
+        {
+          "virtualDisplayShowing": true,
+          "virtualDisplayOverCable": false,
+          "short": "Showing over Wi-Fi, not the cable",
+          "text": "Mac Virtual Display is going over Wi-Fi though the strap's cable is plugged in. Unplug the cable, plug it in again, then connect again from your Vision Pro."
+        },
+        {
+          "virtualDisplayShowing": true,
+          "mark": "waiting",
+          "short": "Showing, checking it uses the cable",
+          "text": "Mac Virtual Display is showing. This Mac is checking whether it goes over the strap's cable."
+        },
+        {
+          "mark": "waiting",
+          "short": "Ready once your Vision Pro shows this Mac",
+          "text": "Ready once Mac Virtual Display shows this Mac in your Vision Pro."
+        }
+      ],
+      "bestSettings": [
+        {
+          "place": "headset",
+          "short": "Use Mac Virtual Display's Standard size",
+          "text": "Use Mac Virtual Display's Standard size for most games. It's 16:9, the shape most games are made for. Wide and Ultrawide only help games made for wider screens, and others show black bars at the sides."
+        }
       ],
       "sourcesOfClaim": ["https://justin.searls.co/shots/2025-10-25-12h35m39s/"]
     },
     {
       "id": "capture-direct",
-      "title": "Capture card straight into the headset",
-      "summary": "Your console plugs into a capture card, and the card plugs into the headset through the strap. This could give the sharpest picture and the lowest lag, but that's unproven.",
+      "controller": {
+        "to": "console",
+        "by": "Wireless"
+      },
+      "title": "Capture card straight into your Vision Pro",
+      "summary": "Your console plugs into a capture card, and the card plugs into your Vision Pro through the strap. This could give the sharpest picture and the lowest lag, but that's unproven.",
       "sources": ["ps5", "xbox"],
       "level": 3,
       "kind": "guide",
       "needs": ["headset", "captureCard", "strapGen2"],
       "picture": "Unclear. One app claims 4K at 120 Hz on Gen 2, and another says 1080p.",
-      "sound": "No sound in the headset. Use headphones on the controller.",
+      "sound": "No sound in your Vision Pro. Use headphones on the controller.",
       "lag": "Not tested yet.",
       "cost": "Needs a capture card and a Developer Strap, Gen 2. The capture app may cost money.",
       "evidence": "reported",
       "evidenceNote": "Reported by a developer and claimed by app makers, not tested yet.",
       "warnings": [
-        "There's no sound in the headset on this route. Use headphones on the controller.",
+        "There's no sound in your Vision Pro on this route. Use headphones on the controller.",
         "One app claims 4K at 120 Hz on Gen 2 and another says 1080p, so 4K60 is unproven.",
         "HDMI Link gives 1080p as its limit on a Gen 1 strap. This app only counts a Gen 2 strap for now.",
         "With HDCP off, Netflix and similar apps on the PS5 won't work until you turn it back on."
       ],
       "steps": [
-        { "text": "On a PS5, plug it straight into a TV. Then go to Settings > System > HDMI and turn off Enable HDCP. HDCP is copy protection, and a capture card can't show a picture while it's on.", "check": "askPerson" },
-        { "text": "Connect the Developer Strap to your headset, and plug the capture card into it.", "check": "captureCardPresent" },
-        { "text": "Open a capture app on the headset, such as HDMI Link.", "link": "https://apps.apple.com/gb/app/hdmi-link/id6755496628", "check": "askPerson" },
-        { "text": "Plug headphones into your controller for game sound." },
+        { "text": "On a PS5, plug it straight into a TV. Then go to Settings > System > HDMI and turn off Enable HDCP. HDCP is copy protection, and a capture card can't show a picture while it's on.", "check": "askPerson", "place": "console" },
+        { "text": "Connect the Developer Strap to your Vision Pro, and plug the capture card into it.", "check": "captureCardPresent", "place": "headset" },
+        { "text": "Open a capture app on your Vision Pro, such as HDMI Link.", "link": "https://apps.apple.com/gb/app/hdmi-link/id6755496628", "check": "askPerson", "place": "headset" },
+        { "text": "Plug headphones into your controller for game sound.", "place": "console" },
         { "text": "Play for a while, then come back and say if it was good enough." }
       ],
       "sourcesOfClaim": [
@@ -281,6 +849,10 @@
     },
     {
       "id": "capture-cable-stream",
+      "controller": {
+        "to": "console",
+        "by": "Wireless"
+      },
       "title": "Stream over the strap with almost no quality loss",
       "summary": "A planned way to send a picture with almost no loss of quality, with sound, from your Mac over the strap. It isn't built yet.",
       "sources": ["ps5", "xbox"],
@@ -288,7 +860,7 @@
       "kind": "planned",
       "needs": ["mac", "headset", "captureCard", "strapGen2"],
       "picture": "The aim is 4K60 with almost no loss of quality. Not built or tested.",
-      "sound": "The aim is sound in the headset. Not built or tested.",
+      "sound": "The aim is sound in your Vision Pro. Not built or tested.",
       "lag": "Not built or tested.",
       "cost": "Would need a capture card and a Developer Strap, Gen 2.",
       "evidence": "untested",
@@ -341,14 +913,22 @@
   "ladder": [
     {
       "id": "remote-play-headset",
-      "title": "Portal or Asobi on the headset",
-      "summary": "PS5 Remote Play right on the headset, on a large curved screen. Neither is a Sony product.",
+      "diagram": {"nodes": [{"kind": "ps5"}, {"kind": "router"}, {"kind": "headset", "app": "Portal or Asobi"}], "links": ["consoleNetwork", "headsetWifi"], "needMbps": 15},
+      "shortTitle": "Remote Play on Vision Pro",
+      "quality": "Up to 1080p, as reported",
+      "cost": "Free to start",
+      "title": "Portal or Asobi on your Vision Pro",
+      "summary": "PS5 Remote Play right on your Vision Pro, on a large curved screen. Neither is a Sony product.",
       "buy": "Nothing to start. Portal is free to download, but some features need a subscription, and the price isn't published on its site.",
       "evidence": "reported",
       "routes": ["ps5-portal", "ps5-asobi"]
     },
     {
       "id": "remote-play-mac",
+      "diagram": {"nodes": [{"kind": "ps5"}, {"kind": "router"}, {"kind": "mac", "app": "PS Remote Play"}, {"kind": "headset"}], "links": ["consoleNetwork", "macNetwork", "virtualDisplay"]},
+      "shortTitle": "Sony's app on your Mac",
+      "quality": "Up to 1080p, with more lag",
+      "cost": "Free",
       "title": "Sony's PS Remote Play on your Mac",
       "summary": "Official and free, shown on Mac Virtual Display. Expect more lag, because the stream passes through the Mac. Sony's page lists macOS up to Tahoe, not 27 yet.",
       "buy": "Nothing.",
@@ -357,6 +937,10 @@
     },
     {
       "id": "capture-mac",
+      "diagram": {"nodes": [{"kind": "ps5"}, {"kind": "captureCard"}, {"kind": "mac", "app": "A capture viewer"}, {"kind": "headset"}], "links": ["hdmi", "usbToMac", "virtualDisplay"]},
+      "shortTitle": "Capture card through your Mac",
+      "quality": "The real HDMI picture, with sound",
+      "cost": "A capture card",
       "title": "Capture card, your Mac and Mac Virtual Display",
       "summary": "The real HDMI signal rather than Remote Play, with sound.",
       "buy": "A capture card.",
@@ -365,16 +949,24 @@
     },
     {
       "id": "capture-headset",
-      "title": "Capture card straight into the headset",
-      "summary": "Possibly the sharpest picture and lowest lag, but no sound in the headset. 4K60 is unproven.",
+      "diagram": {"nodes": [{"kind": "ps5"}, {"kind": "captureCard"}, {"kind": "headset", "app": "HDMI Link"}], "links": ["hdmi", "strapUSB"]},
+      "shortTitle": "Capture card into Vision Pro",
+      "quality": "Possibly the sharpest, no sound",
+      "cost": "Card and strap",
+      "title": "Capture card straight into your Vision Pro",
+      "summary": "Possibly the sharpest picture and lowest lag, but no sound in your Vision Pro. 4K at 60 fps is unproven.",
       "buy": "A capture card and a Developer Strap, Gen 2.",
       "evidence": "reported",
       "routes": ["capture-direct"]
     },
     {
       "id": "cable-stream",
+      "diagram": {"nodes": [{"kind": "ps5"}, {"kind": "captureCard"}, {"kind": "mac", "app": "Vision Captain, not built yet"}, {"kind": "headset"}], "links": ["hdmi", "usbToMac", "strapCable"]},
+      "shortTitle": "Cable stream",
+      "quality": "4K at 60 fps, with sound. Coming later",
+      "cost": "Card and strap",
       "title": "Cable stream",
-      "summary": "4K60 with almost no loss of quality, with sound. It isn't built yet.",
+      "summary": "4K at 60 fps with almost no loss of quality, with sound. It isn't built yet.",
       "buy": "A capture card and a Developer Strap, Gen 2.",
       "evidence": "untested",
       "routes": ["capture-cable-stream"]
@@ -406,18 +998,18 @@
       "id": "mac-on-ethernet",
       "severity": "good",
       "title": "Your Mac is on Ethernet",
-      "explanation": "That's better than Wi-Fi for streaming to the headset."
+      "explanation": "That's better than Wi-Fi for streaming to your Vision Pro."
     },
     {
       "id": "headset-m2",
       "severity": "info",
-      "title": "Your headset has no 120 Hz mode",
+      "title": "Your Vision Pro has no 120 Hz mode",
       "explanation": "Hz is how many times a second the display updates, and fps is how many new pictures a game sends each second. So 60 fps can't be perfectly even here. The smoothness test shows how it looks to you."
     },
     {
       "id": "headset-m5",
       "severity": "info",
-      "title": "Your headset can try 120 Hz",
+      "title": "Your Vision Pro can try 120 Hz",
       "explanation": "Hz is how many times a second the display updates. Try it in the smoothness test. If it takes effect, a game at 60 pictures a second can look perfectly even."
     },
     {
@@ -430,7 +1022,7 @@
       "id": "headset-simulator",
       "severity": "info",
       "title": "This is the simulator",
-      "explanation": "Results here don't reflect a real headset."
+      "explanation": "Results here don't reflect a real Vision Pro."
     },
     {
       "id": "encode-good",
@@ -478,7 +1070,7 @@
       "id": "network-too-slow-wired",
       "severity": "warning",
       "title": "Your network is too slow for a stream right now",
-      "explanation": "Its slowest second wasn't fast enough, even for 1080p, and your Mac is already on Ethernet. The slow part is likely to be the Wi-Fi to your headset, so move closer to your router and try again.",
+      "explanation": "Its slowest second wasn't fast enough, even for 1080p, and your Mac is already on Ethernet. The slow part is likely to be the Wi-Fi to your Vision Pro, so move closer to your router and try again.",
       "detail": "Slowest second: {value} Mbps"
     },
     {
@@ -491,7 +1083,7 @@
     {
       "id": "display-100hz",
       "severity": "info",
-      "title": "Your headset is running at 100 Hz",
+      "title": "Your Vision Pro is running at 100 Hz",
       "explanation": "Mains lighting can force this.",
       "detail": "Measured: {value} Hz",
       "evidence": "reported"
@@ -499,7 +1091,7 @@
     {
       "id": "thermal-hot",
       "severity": "warning",
-      "title": "Your headset is getting hot",
+      "title": "Your Vision Pro is getting hot",
       "explanation": "Let it cool down, then run your tests again."
     },
     {
@@ -517,15 +1109,15 @@
     {
       "id": "smoothness-120-worked",
       "severity": "good",
-      "title": "Your headset reached 120 Hz",
+      "title": "Your Vision Pro reached 120 Hz",
       "explanation": "That lets 60 fps run evenly.",
       "detail": "Measured: {value} Hz"
     },
     {
       "id": "smoothness-120-not-worked",
       "severity": "info",
-      "title": "Your headset stayed below 120 Hz",
-      "explanation": "The request is only a hint, so the headset can ignore it. 60 fps may not be perfectly even.",
+      "title": "Your Vision Pro stayed below 120 Hz",
+      "explanation": "The request is only a hint, so the Vision Pro can ignore it. 60 fps may not be perfectly even.",
       "detail": "Measured: {value} Hz"
     }
   ],
@@ -547,14 +1139,15 @@
     "playTargets": {
       "ps5": "PS5",
       "xbox": "Xbox",
-      "macGames": "Mac games"
+      "macGames": "Mac",
+      "geforceNow": "GeForce NOW"
     },
     "ladderStatus": {
-      "done": "Behind you",
+      "done": "Below yours",
       "notTried": "Not tried",
       "youAreHere": "You are here",
-      "next": "Next",
-      "later": "Later"
+      "next": "One up",
+      "later": ""
     },
     "nextStep": {
       "tryFirstTitle": "Try these before buying anything",
@@ -565,7 +1158,7 @@
       "allSetTitle": "You're all set",
       "allSetExplanation": "There's nothing more you need to do or buy right now.",
       "chooseTitle": "Choose what you want to play",
-      "chooseExplanation": "Pick PS5, Xbox or Mac games, and this app will show you the way.",
+      "chooseExplanation": "Pick PS5, Xbox or Mac, and this app will show you the way.",
       "askOwnTitle": "Do you have a {value}?",
       "askOwnExplanation": "These paths need one. Say if you have one, or take it off your list.",
       "dontHaveOne": "I don't have one",
@@ -581,56 +1174,412 @@
     },
     "checkNotes": {
       "macDisplayPassed": "Looks connected. That's a best guess from the display's name.",
-      "macDisplayNotYet": "This ticks by itself once your Mac sees the display. If you can see your Mac in the headset, it's working, even if this doesn't tick.",
+      "macDisplayNotYet": "This moves on by itself once your Mac sees the display. If you can see your Mac in your Vision Pro, it's working, even if this doesn't move on.",
       "macDisplayNoMac": "Pair your Mac and this app can tick this for you. It works without pairing.",
       "cardPassed": "Found.",
-      "cardNotYet": "This ticks by itself once your card appears.",
+      "cardNotYet": "This moves on by itself once your card appears.",
       "pairedPassed": "Paired.",
-      "pairedNotYet": "This ticks by itself once your headset is paired."
+      "pairedNotYet": "This moves on by itself once your Vision Pro is paired."
     },
     "screens": {
       "yourMac": "Your Mac",
-      "networkOfflineTitle": "Your Mac isn't on a network right now",
-      "networkOfflineMeaning": "Connect it to Wi-Fi or Ethernet so it can reach your headset.",
-      "networkUnknownBandTitle": "Your Mac is on Wi-Fi",
-      "networkUnknownBandMeaning": "This app couldn't read which Wi-Fi band it's using.",
-      "captureNoneMeaning": "You don't need one to start. Plug one in and it appears here.",
-      "captureFoundMeaning": "Found. That shows your Mac can see it, not that a picture is getting through.",
-      "capturePossibleTitle": "This might be a capture card",
-      "capturePossibleMeaning": "This app doesn't know this device. If it's a capture card, say you have one below.",
-      "captureCardExplainer": "A capture card lets your Mac or headset take the HDMI picture from a console.",
+      "networkOfflineMeaning": "Connect it to Wi-Fi or Ethernet so it can reach your Vision Pro.",
+      "captureCardExplainer": "A capture card lets your Mac or Vision Pro take the HDMI picture from a console.",
       "strapExplainer": "The Developer Strap is a Vision Pro accessory that adds a cable connection. It's sold only to developers, so most people don't have one.",
-      "fourKExplainer": "4K60 means a 4K picture that updates 60 times a second.",
-      "encodeNotRunMeaning": "Run the encode test to see if it can send 4K60, a 4K picture that updates 60 times a second.",
-      "encodeWouldNotStart": "This Mac's video encoder wouldn't start, so the test couldn't run. Try again after closing other apps.",
-      "headsetCompanionHint": "This app has a second half. You also need Vision HDMI on your headset to pair them.",
-      "macCompanionHint": "This app has a second half. You also need Vision HDMI on your Mac to pair them.",
-      "companionLinkTitle": "Get the other app",
-      "companionNotPublished": "It isn't available to download yet.",
-      "pairingIntroNetwork": "Your Mac and headset talk over your home network, so keep them on the same network.",
-      "pairingIntroPrompt": "Your Mac will now ask if this app can find devices on your local network. Choose Allow. This app only uses it to reach your headset.",
-      "pairingCodeHelp": "Open Vision HDMI on your headset, choose this Mac, then type the code.",
-      "pairingHeadsetStepOpenMac": "Open Vision HDMI on your Mac, go to My setup and start pairing. It will show a 6-digit code.",
-      "pairingHeadsetStepNetwork": "Keep both devices on the same network.",
-      "pairingHeadsetStepPrompt": "This headset will ask to find devices on your local network. Choose Allow, so it can see your Mac.",
+      "pairingCodeHelp": "Open Vision Captain on your Vision Pro, choose this Mac, then type the code.",
+      "pairingHeadsetStepPrompt": "This Vision Pro will ask to find devices on your local network. Choose Allow, so it can see your Mac.",
       "pairingStillLooking": "Still looking. Check that your Mac is showing a code, and that both devices are on the same network.",
-      "pairingAgainHint": "If you reset pairing on your Mac or moved to a new Mac, it won't connect by itself. Pair again.",
       "openSettings": "Open Settings",
-      "headsetNoMacMeaning": "This app works without one. Pairing lets it test the connection to your Mac and tick steps for you.",
-      "headsetAlsoNeedsMac": "These also need a Mac:",
-      "testNeedsPairing": "This test needs your Mac. Pair it first.",
-      "testNeedsMacOpen": "Open Vision HDMI on your Mac to connect, then run this test.",
-      "encodeRunsOnMac": "This test checks if your Mac can send video fast enough, so it runs there. Open Vision HDMI on your Mac and choose Tests.",
       "sharpnessWouldNotOpen": "The test couldn't open. Close any other full-screen app, then try again.",
-      "smoothnessRateRefused": "This headset says it won't change its display rate for apps right now, so the request may have no effect.",
-      "displayRateExplainer": "Hz is how many times a second the display updates. fps is how many new pictures a game sends each second.",
+      "smoothnessRateRefused": "This Vision Pro says it won't change its display rate for apps right now, so the request may have no effect.",
       "updateChecksMac": "Routes, steps, prices and wording can change with no app update. This checks GitHub once a day at most. It's a plain download with no account. GitHub sees your IP address, as with any web request, and nothing else about you.",
       "updateChecksHeadset": "Routes, wording and limits can change without an app update. GitHub sees your IP address, as with any web request, and nothing else about you.",
-      "reportPageLink": "Open the report page",
-      "reportPageHint": "Paste the report into a new issue there.",
-      "ladderNeedsPS5": "All of these need a PS5.",
-      "goToMySetup": "Choose on My setup",
-      "welcomePickOne": "Pick at least one to continue."
+      "placeMac": "On your Mac",
+      "placeHeadset": "In your Vision Pro",
+      "placeBoth": "On your Mac and your Vision Pro",
+      "placeConsole": "On your {value}",
+      "setupCodeNewIn": "New code in",
+      "stepHelpTitle": "Not working?",
+      "homeNotConnected": "Vision Pro not connected. Open Vision Captain on it. Already open? Close its window and open it again.",
+      "checkEncodeTitle": "Is this Mac fast enough?",
+      "checkEncodeText": "This Mac turns test video into a stream, the way it would for a game. Close other heavy apps first, because they slow it down.",
+      "checkSharpnessTitle": "Is 4K worth it for you?",
+      "checkSharpnessText": "Your Vision Pro shows the same chart at three levels of sharpness, without saying which is which. You say which ones look the same.",
+      "checkSmoothnessTitle": "How smooth does motion look?",
+      "checkSmoothnessText": "A bar moves in your Vision Pro while it measures how often its display updates. Then you say how smooth it looked.",
+      "headsetFollowMac": "Choose the Mac that shows a code in Vision Captain.",
+      "headsetBackToPlatforms": "Back to your platforms",
+      "headsetLooking": "Looking for your Mac",
+      "headsetLookingHelp": "Vision Captain on your Mac shows a 6-digit code. Keep both on the same Wi-Fi.",
+      "headsetTypeCode": "Type the code shown on your Mac",
+      "headsetReconnecting": "Connecting to your Mac",
+      "headsetWaitingForMac": "Open Vision Captain on your Mac. They reconnect by themselves. Only if that doesn't work does this ask for the code your Mac shows.",
+      "headsetMacAsked": "Your Mac asked for this test.",
+      "headsetTestDone": "Done. Look at your Mac to see what it means.",
+      "linkEthernetPlugIn": "Not plugged in yet. It needs a USB Ethernet adapter in the strap, cabled to your router.",
+      "checkEthernetPassed": "Your Vision Pro is on Ethernet, through the strap.",
+      "checkEthernetNotYet": "This moves on by itself once your Vision Pro, with Vision Captain open, says it's on Ethernet.",
+      "checkEthernetStrapOnMac": "The strap is still cabled to this Mac. It has one port, so unplug it here first, then plug the adapter in.",
+      "nodePS5": "PS5",
+      "nodeXbox": "Xbox",
+      "nodeCaptureCard": "Capture card",
+      "nodeCloud": "NVIDIA's servers",
+      "linkConsoleTitle": "Cable or Wi-Fi",
+      "linkConsoleDetail": "This app can't see your console's connection. A cable to the router is best.",
+      "linkWifiGood": "{value} Mbps at its slowest. This needs {need}.",
+      "linkWifiShort": "{value} Mbps at its slowest, short of the {need} this needs.",
+      "linkWifiCable": "A network cable is steadier, with none of Wi-Fi's dropouts and spikes: a USB Ethernet adapter in your strap, cabled to your router.",
+      "linkWifiCableNeedsStrap": "A network cable is steadier, with none of Wi-Fi's dropouts and spikes. It takes a Developer Strap, Gen 2, and a USB Ethernet adapter.",
+      "linkHDMITitle": "HDMI",
+      "linkHDMIOwned": "Plug the console into the card. On a PS5, turn HDCP off first.",
+      "linkNeedsCard": "Needs a capture card.",
+      "linkUSBTitle": "USB-C",
+      "linkUSBFast": "Connected at {value}. 4K60 needs {need}.",
+      "linkUSBSlow": "Connected at {value}, but 4K60 needs {need}. Try the card's own cable or another port.",
+      "linkUSBUnknown": "Found, but its speed can't be read.",
+      "linkUSBPlugIn": "Plug the card into this Mac to check its speed.",
+      "linkStrapUSBTitle": "USB-C on the strap",
+      "linkStrapCableTitle": "The strap's cable",
+      "linkStrapOwned": "Through your Developer Strap.",
+      "linkNeedsStrap": "Needs a Developer Strap, Gen 2.",
+      "linkInternetTitle": "Internet",
+      "linkInternetDetail": "Not measured yet. NVIDIA asks for {value} Mbps.",
+      "checkStrapConnected": "This Mac sees your Vision Pro on the strap's cable.",
+      "checkStrapNotYet": "This moves on by itself once this Mac sees your Vision Pro on the cable.",
+      "checkStrapSlow": "It's connected at {value}, which is USB 2 speed. A Gen 1 strap only does USB 2, and so do many charging cables. Others report about 19 Gbps from a Gen 2 strap on a USB 3 or Thunderbolt cable.",
+      "checkCablePassed": "Going over the cable. This Mac measured Mac Virtual Display's picture on the strap's link, not on Wi-Fi.",
+      "checkCableOnWifi": "Mac Virtual Display is on, but its picture is going over Wi-Fi. Try disconnecting it in your Vision Pro's Control Center, then connecting again with the cable plugged in.",
+      "checkCableNoUSBLink": "Mac Virtual Display can't use the cable until the strap's USB link is back.",
+      "checkCableNoStrap": "Connect the strap's cable first. This Mac doesn't see your Vision Pro on it yet.",
+      "checkCableNotYet": "This moves on by itself once Mac Virtual Display's picture is going over the cable.",
+      "linkStrapConnected": "Plugged in, at {value}.",
+      "strapSlowGen1": "It's connected at {value}, USB 2 speed. A Gen 1 strap only does USB 2.",
+      "strapSlowPort": "It's connected at {value}, USB 2 speed, because this port only does USB 2. Try another port.",
+      "strapSlowCable": "It's connected at {value}, USB 2 speed, because the cable only carries USB 2. A cable marked 10 Gbps, USB4 or Thunderbolt can carry far more.",
+      "strapSlowNoChip": "It's connected at {value}, USB 2 speed. The cable has no chip saying what it carries, which usually means USB 2 only. A cable marked 10 Gbps, USB4 or Thunderbolt can carry far more.",
+      "strapSlowReplug": "It's connected at {value}, USB 2 speed, though the port and cable can go faster. Try unplugging the strap's cable and plugging it in again.",
+      "strapNoUSBLink": "The strap's fast link is up, but its USB link has dropped, and Mac Virtual Display was seen using only the USB link. Unplug the strap's cable from the Mac and plug it in again.",
+      "netDirectCable": "The strap's cable, {value}",
+      "netDirectCableNoSpeed": "The strap's cable",
+      "netDirectNoneText": "Mac Virtual Display goes over Wi-Fi. A Developer Strap would join them with a cable.",
+      "netDirectDown": "Not connected",
+      "netDirectDownText": "Your Vision Pro isn't showing this Mac in Mac Virtual Display.",
+      "netDirectWifi": "Over Wi-Fi",
+      "netMacAway": "Waiting for your Mac",
+      "netDirectWifiStrap": "Mac Virtual Display goes over Wi-Fi. Plug the strap's cable into this Mac to carry it by cable.",
+      "netDirectVDHere": "Mac Virtual Display goes this way.",
+      "netDirectVDOnWifi": "Mac Virtual Display is going over Wi-Fi instead. Try connecting it again with the cable plugged in.",
+      "netDirectVDOff": "This Mac is checking whether Mac Virtual Display goes this way.",
+      "netDirectTest": "The network test went this way too: {value} Mbps at its slowest.",
+      "netDirectFast": "Faster than USB 2.",
+      "netPort": "Port {value} ({kind})",
+      "netPortThunderbolt": "Thunderbolt",
+      "netPortUSB3": "USB 3",
+      "netPortUSB2": "USB 2 only",
+      "netCable": "{maker} cable, {speed}",
+      "netCableNoChip": "A cable with no chip, most likely USB 2 only",
+      "netCableUnknownMaker": "A",
+      "netCableSpeed480": "USB 2 only",
+      "netCableSpeed": "up to {value}",
+      "netStrap": "Developer Strap, {value}",
+      "netStrapUnknown": "Developer Strap",
+      "netViaRouter": "The network test, Remote Play and GeForce NOW go through your router.",
+      "netViaRouterNoTest": "Remote Play and GeForce NOW go through your router. The last network test went over the strap's cable instead.",
+      "netTestOverCable": "Not measured: the last network test went over the strap's cable. Unplug it and run the test again to measure this.",
+      "histMac": "{value}, macOS {version}",
+      "histHeadset": "{value}, visionOS {version}",
+      "histNoHeadset": "No Vision Pro connected",
+      "histEthernet": "Ethernet, {value}",
+      "histEthernetUSB2": "Ethernet, {value}, adapter on USB 2",
+      "histWifi": "Wi-Fi, {value}",
+      "histOffline": "No network",
+      "histTestWifi": "Test over Wi-Fi",
+      "histTestEthernet": "Test over Ethernet",
+      "histTestCable": "Test over the strap's cable",
+      "histTestOther": "Test over {value}",
+      "histTestUnknown": "Test link not recorded",
+      "histNoStrap": "No strap",
+      "histStrap": "Strap: {value}",
+      "histStrapSpeed": "at {value}",
+      "histEncode": "Sends {value} in time.",
+      "histEncodeNone": "Too slow even for 1080p.",
+      "histSharp1080": "1080p looked the same as 4K.",
+      "histSharp1440": "1440p looked the same as 4K.",
+      "histSharp4K": "4K looked sharper than 1080p and 1440p.",
+      "histSmooth120": "Reached 120 Hz.",
+      "histSmoothRate": "Ran at {value} Hz, not 120.",
+      "histSmoothNoRate": "Didn't reach 120 Hz.",
+      "netEthernetEnough": "A cable to your router, with plenty for a game stream.",
+      "netEthernetUSB2": "Its adapter is on USB 2, so it tops out at {value}. A USB 3 cable lets it run at full speed.",
+      "levelNetworkPass": "Needs {need} Mbps. It gave {value} Mbps at its slowest.",
+      "levelNetworkFail": "Needs {need} Mbps, but it gave only {value} Mbps at its slowest.",
+      "levelEncodePass": "Its slowest frames took {value} ms, inside the {need} ms each frame has.",
+      "levelEncodeSlow": "Its slowest frames took {value} ms. At 60 frames a second each one has to be ready in {need} ms, or the picture stutters.",
+      "levelEncodeDropped": "It dropped {value} frames. More than {need} shows as a stutter.",
+      "whyNetworkHeadsetWifi": "Your Mac is on a cable, so the slow part is most likely the Wi-Fi between your router and your Vision Pro. Distance, walls and other busy devices all slow it down. Try the test again closer to the router.",
+      "whyNetworkBothWifi": "Your Mac and your Vision Pro are both on Wi-Fi, so the stream goes over Wi-Fi twice. Connecting your Mac to the router with a cable takes away one of those.",
+      "netRouter": "Router",
+      "netHeadsetLinked": "Vision Captain connected",
+      "netEthernet": "Ethernet, {value}",
+      "netEthernetGood": "A cable at full speed. As good as it gets.",
+      "netEthernetSlow": "This cable or adapter only connects at {value}. One that connects at {need} or more would help.",
+      "netEthernetUnknownSpeed": "A cable. This Mac didn't say how fast it is.",
+      "netWifi": "Wi-Fi, {value}",
+      "netWifiBetter": "A cable to your router would be steadier.",
+      "netWifi6": "Your Vision Pro can't use 6 GHz, so the stream takes a longer path. A cable is better.",
+      "netWifi24": "Too slow for video. Use 5 GHz or a cable.",
+      "netOffline": "Not connected",
+      "netHeadsetWifi": "Wi-Fi",
+      "netHeadsetWired": "Ethernet, through the strap",
+      "netNotTested": "Not tested yet.",
+      "netTestStale": "Tested before your Mac's connection changed. Run the test again.",
+      "netCarries4K": "Carries 4K. {value} Mbps at its slowest.",
+      "netCarries1440p": "Carries 1440p, not 4K. {value} Mbps at its slowest.",
+      "netCarries1080p": "Carries 1080p, not 1440p. {value} Mbps at its slowest.",
+      "netTooSlow": "Too slow for a stream. {value} Mbps at its slowest.",
+      "netVirtualDisplay": "Mac Virtual Display",
+      "netVirtualDisplayOn": "Showing this Mac in your Vision Pro.",
+      "netVirtualDisplayOff": "Not showing this Mac right now.",
+      "oneTestText": "About {value} seconds. Keep wearing your Vision Pro and look around as you normally would.",
+      "oneTestAgainText": "Something changed since the last test, so its result is out of date. About {value} seconds.",
+      "oneFixLinkTitle": "Fix this first",
+      "oneOpenTitle": "Open Vision Captain in your Vision Pro",
+      "oneOpenText": "Press the Digital Crown, then open Vision Captain. If either device asks to find devices on your local network, choose Allow. This moves on by itself when this Mac sees it.",
+      "oneOpenHelpTitle": "Not installed yet?",
+      "oneOpenHelp": "For now, Vision Captain for Vision Pro is for testers. It isn't on the App Store or TestFlight yet, so it's installed from Xcode on this Mac. Keep this window where you can see it.",
+      "oneReconnectTitle": "Connecting to your Vision Pro",
+      "oneReconnectText": "Your Vision Pro has paired with this Mac before, so it connects by itself in a few seconds. If it can't, a code appears here.",
+      "oneCodeTitle": "Type this code in your Vision Pro",
+      "oneCodeText": "Vision Captain is open in your Vision Pro. Choose this Mac there, then type the code.",
+      "oneCodeHelpTitle": "It can't find this Mac?",
+      "oneCodeHelp": "Check that this Mac and your Vision Pro are on the same Wi-Fi network, and that neither is sharing its internet connection.",
+      "oneTestTitle": "Test the Wi-Fi to your Vision Pro",
+      "oneTestAgainTitle": "Test the Wi-Fi to your Vision Pro again",
+      "oneAddHelp": "Add {value} to what you play",
+      "oneStepsHelp": "Open {value}",
+      "oneStopPlaying": "I don't play {value}",
+      "oneAdd": "Add",
+      "oneCardSpot": "Plug one into this Mac",
+      "oneTestNow": "Test now",
+      "oneTesting": "Testing",
+      "oneTestsHelp": "Click to open it on the right",
+      "fixStrapCable": "Swap the strap's cable for a faster one",
+      "fixStrapPort": "Plug the strap's cable into another port",
+      "fixStrapReplug": "Plug the strap's cable in again",
+      "fixStrapGen1": "A Gen 2 strap would go faster",
+      "fixEthernetUSB3": "Give the Ethernet adapter a USB 3 cable",
+      "fixMacNetwork": "Speed up this Mac's link to the router",
+      "fixHeadsetWifi": "Speed up the Wi-Fi to your Vision Pro",
+      "fixHeadsetCable": "Plug a network cable into your strap",
+      "fixHeadsetEthernet": "Speed up the Vision Pro's cable to the router",
+      "fixCaptureUSB": "Plug the capture card into a faster port",
+      "fixNextTier": "Go further: {value}",
+      "focusGoFurther": "Go further",
+      "fixStrapPlugIn": "Plug the strap's cable into this Mac",
+      "linkStrapNotPlugged": "Not plugged into this Mac.",
+      "compConnection": "Connection",
+      "compEncoding": "Video encoding",
+      "compEncodeEnough": "{value} is all you need, from your sharpness test.",
+      "compEncodeShort": "Your sharpness test found you can see more than {value}.",
+      "compEncodeCheck": "Is {value} enough for you? Run the sharpness test in your Vision Pro to find out.",
+      "compController": "Controller",
+      "focusController": "Controller",
+      "controllerNotConnected": "Not connected",
+      "controllerOnMac": "Connected to this Mac.",
+      "controllerOnHeadset": "Connected to your Vision Pro.",
+      "controllerNeedMac": "Playing on this Mac needs a controller connected to it.",
+      "controllerNeedHeadset": "Playing this way needs a controller connected to your Vision Pro.",
+      "controllerElsewhereHeadset": "Your controller is connected to your Vision Pro. Pair it with this Mac instead.",
+      "controllerElsewhereMac": "Your controller is connected to your Mac. Pair it with your Vision Pro instead.",
+      "controllerOpenHeadsetApp": "Open Vision Captain in your Vision Pro to see this.",
+      "controllerPairMac": "Pair your PS5 controller with this Mac",
+      "controllerPairHeadset": "Pair your PS5 controller with your Vision Pro",
+      "controllerStepPairMode": "Hold the Create button, just left of the touch pad, and the PS button together until the light bar flashes quickly.",
+      "controllerStepMac": "On this Mac, open Bluetooth settings and choose DualSense Wireless Controller.",
+      "controllerStepHeadset": "In your Vision Pro, open Settings, then Bluetooth, and choose DualSense Wireless Controller.",
+      "controllerStepCable": "Or plug it into this Mac with a USB-C cable.",
+      "controllerStepPS5": "This takes it off your PS5. To use it there again, plug it into the PS5 and press the PS button.",
+      "controllerStepDone": "This turns green by itself once it's connected.",
+      "controllerOpenBluetooth": "Open Bluetooth settings",
+      "compDelay": "Delay (ping)",
+      "compDelayValue": "{value} ms round trip",
+      "compDelayJitter": "It varied by up to {value} ms during the test.",
+      "linkEthernetGood": "Plugged in, so your Vision Pro's own link isn't the slow part. The network test, sent from your Mac, mostly measures your Mac's side.",
+      "oneComingSoon": "Coming soon",
+      "oneComingSoonHelp": "{value} is on its way. Its ways to play aren't tested yet.",
+      "measuredPath": "Measured from your Mac on {mac} to your Vision Pro on {headset}.",
+      "measuredWifi": "Wi-Fi",
+      "measuredEthernet": "Ethernet",
+      "histHeadsetWifi": "Vision Pro on Wi-Fi",
+      "histHeadsetEthernet": "Vision Pro on Ethernet, through the strap",
+      "histStrapEthernet": "Strap carrying an Ethernet adapter",
+      "controllerOff": "Off",
+      "controllerKnownOffMac": "Your {value} is paired with this Mac, but it's off or asleep.",
+      "controllerKnownOffHeadset": "Your {value} has connected to your Vision Pro before, but it's off or asleep.",
+      "controllerTurnOn": "Turn on your controller",
+      "controllerStepTurnOnMac": "Press the PS button between the sticks. It connects to this Mac by itself.",
+      "controllerStepTurnOnHeadset": "Press the PS button between the sticks. It connects to your Vision Pro by itself.",
+      "controllerStepRepair": "If the light bar keeps flashing and it doesn't connect, pair it again:",
+      "letsPlayButton": "Let's play",
+      "letsPlayTitle": "Let's play {value}",
+      "letsPlayOpen": "Open {value}",
+      "letsPlayDone": "Done",
+      "letsPlayMoveTitle": "Move to your Vision Pro",
+      "letsPlayMoveLink": "This one starts in your Vision Pro. Open Vision Captain there, tap Let's play, then {value}.",
+      "letsPlayMove": "This one starts in your Vision Pro. Open Vision Captain there and tap Let's play.",
+      "letsPlayCloseDisplay": "Close Mac Virtual Display: look at the bar under your Mac's window and tap ✕ beside it. The game plays here in your Vision Pro, and the Mac's picture would share its network.",
+      "letsPlayCloseDisplayIfOpen": "If Mac Virtual Display is open, close it: look at the bar under your Mac's window and tap ✕ beside it. The game plays here in your Vision Pro, and the Mac's picture would share its network.",
+      "controllerPartCreate": "Create",
+      "controllerPartPS": "PS",
+      "controllerPartLightBar": "Light bar",
+      "controllerPictureLabel": "A PS5 controller. The Create button is just left of the touch pad, the PS button is between the two sticks, and the light bar runs down both sides of the touch pad.",
+      "compDisplaySize": "Virtual display size",
+      "compApp": "Vision Captain",
+      "compSharpness": "Sharpness",
+      "compSmoothness": "Smoothness",
+      "compStrapRow": "Strap",
+      "compPort": "Port",
+      "compCable": "Cable",
+      "compLinkSpeed": "Link speed",
+      "compCardRow": "Card",
+      "compCardUSB": "USB speed",
+      "compNoValue": "--",
+      "compNotTested": "Not run yet",
+      "compTested": "Tested",
+      "compUpTo": "Up to {value}",
+      "compTooSlowFor": "Too slow for {value}",
+      "compShowingCable": "Showing, over the cable",
+      "compShowingWifi": "Showing, over Wi-Fi",
+      "compShowingWifiDetail": "A Developer Strap's cable carries it more steadily than Wi-Fi.",
+      "compStandard": "Standard, 16:9",
+      "compWider": "Wider than 16:9",
+      "compSizeNotShowing": "Shows once Mac Virtual Display is on.",
+      "compConnected": "Connected",
+      "compOpenNotConnected": "Open, not connected",
+      "compNotOpen": "Not open",
+      "compWifiSlowest": "Wi-Fi, {value} Mbps at its slowest",
+      "compCableSlowest": "Cable, {value} Mbps at its slowest",
+      "compWifiUntested": "Wi-Fi, not tested",
+      "compCableUntested": "Cable, not tested",
+      "compHz": "{value} Hz",
+      "compNotPlugged": "Not plugged in",
+      "compNone": "None",
+      "compPluggedIn": "Plugged in",
+      "compGen1": "Gen 1, USB 2 only",
+      "compGen2": "Gen 2",
+      "compStrapEthernet": "In use for Ethernet",
+      "compNoChip": "No chip, most likely USB 2 only",
+      "focusMultiplayer": "Mac's internet connection",
+      "focusMultiplayerHeading": "Multiplayer games",
+      "focusPlaysMultiplayer": "Multiplayer games",
+      "focusMultiplayerWifi": "A cable to your router would be steadier for online play.",
+      "focusOverWifi": "Over Wi-Fi",
+      "focusWifiValue": "Mac Virtual Display goes over Wi-Fi",
+      "focusDisplaySettings": "Mac Virtual Display settings",
+      "focusShowingNotCable": "It isn't using the strap's cable yet.",
+      "focusHaveStrap": "I have a Developer Strap",
+      "focusStrapSeen": "This Mac can see it, so this stays on.",
+      "focusOpenMacApp": "Open Vision Captain on your Mac to see this now.",
+      "compMacAway": "Your Mac",
+      "verdictCant": "Can't play now",
+      "verdictCompromise": "Can play, with a compromise",
+      "verdictBest": "Can play, as good as it gets",
+      "verdictBestYours": "Can play, the best with your hardware",
+      "verdictUnknown": "Not checked yet",
+      "verdictCheckFirst": "Run the network test to see whether your connection can carry it.",
+      "verdictBetterStill": "Better still: {value}.",
+      "verdictFallback": "With {way} for now. Better still: {better}. {why}",
+      "verdictFallbackCheck": "Run the network test to see whether {way} works now. Better still: {better}. {why}",
+      "testChip": "Test",
+      "testNetworkTitle": "Is the connection fast enough?",
+      "testNetworkPurpose": "Find out whether your Vision Pro's connection is fast and steady enough for this.",
+      "testEncodePurpose": "Find out how sharp a stream this Mac can make without falling behind.",
+      "testSharpnessPurpose": "Find out how sharp a picture you need. If 1080p looks the same as 4K to you, you don't need 4K.",
+      "testSmoothnessPurpose": "Find out how smoothly motion plays in your Vision Pro, and whether it reaches 120 Hz.",
+      "testSharpNeed1080": "1080p is all you need",
+      "testSharpNeed1440": "1440p is all you need",
+      "testSharpNeed4K": "4K is worth it for you",
+      "testSmoothSaidSmooth": "You said it looked smooth.",
+      "testSmoothSaidStutter": "You said it had a slight stutter.",
+      "testSmoothSaidPoor": "You said it looked poor.",
+      "testRun": "Run the {value} test",
+      "testRunAgain": "Run the {value} test again",
+      "testRunInHeadset": "Run the {value} test in Vision Pro",
+      "testRunAgainInHeadset": "Run the {value} test again in Vision Pro",
+      "testRunning": "The {value} test is running",
+      "testRunningInHeadset": "The {value} test is running in your Vision Pro",
+      "testStop": "Stop the test",
+      "testRunAgainShort": "Run again",
+      "testRunOnMac": "Run it on your Mac",
+      "testNameNetwork": "network",
+      "testNameEncode": "encoding",
+      "testNameSharpness": "sharpness",
+      "testNameSmoothness": "smoothness",
+      "testNameInternet": "internet",
+      "compInternet": "Internet",
+      "tipHeading": "Enjoying Vision Captain?",
+      "tipText": "It's free. If it helped,",
+      "tipButton": "Buy me a beer · {value}",
+      "tipThanks": "Thank you for the beer!",
+      "tipFailed": "That didn't go through. You weren't charged.",
+      "tipPending": "Waiting for approval. You'll only be charged once it's approved.",
+      "moreAppsHeading": "More from Chendoom",
+      "linkWifiFromInternetGood": "Carried {value} Mbps from the internet, measured in your Vision Pro. This needs {need}.",
+      "linkWifiFromInternetShort": "Carried {value} Mbps from the internet, measured in your Vision Pro, short of the {need} this needs.",
+      "linkInternetMeasuredHere": "{value} down, measured in your Vision Pro. NVIDIA asks for {need} Mbps.",
+      "focusHeadsetInternet": "Vision Pro's internet",
+      "focusHeadsetConnection": "Vision Pro's connection",
+      "focusMacConnection": "Mac's connection",
+      "focusMeasuredFromMac": "Measured from your Mac",
+      "compMacConnection": "Mac's connection",
+      "compMacInternet": "Mac's internet",
+      "compWifiFromInternet": "Wi-Fi, {value} Mbps from the internet",
+      "testHeadsetInternetTitle": "Is the Vision Pro's internet good for streaming?",
+      "testHeadsetInternetPurpose": "Find out how fast the internet reaches your Vision Pro, and how much delay it adds while busy, which a streamed game feels as lag.",
+      "testHeadsetInternetHow": "Your Vision Pro downloads from and uploads to Apple's test servers for about 20 seconds.",
+      "testHeadsetInternetFailed": "The internet test didn't finish. Check your Vision Pro is online, then try again.",
+      "letsPlayDisplayClosed": "Mac Virtual Display is closed.",
+      "testInternetTitle": "Is your internet good for online play?",
+      "testInternetPurpose": "Find out how much delay your internet adds while it's busy, which is what makes online games lag.",
+      "testInternetHow": "This Mac runs macOS's own network test against Apple's servers, for about 20 seconds.",
+      "testInternetValue": "{value} ms delay when busy",
+      "testInternetDetail": "{down} down, {up} up, {idle} ms when idle.",
+      "testInternetBusy": "Wi-Fi, or downloads elsewhere on your network, add delay while the line is busy.",
+      "testInternetFailed": "The internet test didn't finish. Check this Mac is online, then try again.",
+      "linkInternetMeasured": "{value} down, measured on your Mac. NVIDIA asks for {need} Mbps.",
+      "oneMultiplayer": "Multiplayer",
+      "oneMultiplayerOnly": "For multiplayer games",
+      "oneMultiplayerHelp": "Open Internet connection in Mac",
+      "oneInternetCloud": "{delay} ms · {down} Mbps",
+      "oneInternetStale": "Out of date",
+      "oneController": "Controller",
+      "onePartCardMove": "Drag to move this card",
+      "onePartCardClose": "Close",
+      "oneOwnHardware": "Best with my hardware",
+      "oneOwnHardwareHelp": "On, green means the best you can get with the hardware you have. Off, it means the best anyone can get, so you can see what's worth buying.",
+      "chgBetter": "{value} got better",
+      "chgWorse": "{value} got worse",
+      "chgStrapIn": "Developer Strap plugged in",
+      "chgStrapOut": "Developer Strap unplugged",
+      "chgCardIn": "{value} plugged in",
+      "chgCardOut": "{value} unplugged",
+      "chgStrapLink": "The strap's link changed: {value}",
+      "chgMacLink": "This Mac is now on {value}",
+      "chgVirtualDisplayOn": "Your Vision Pro is showing this Mac",
+      "chgVirtualDisplayOff": "Mac Virtual Display ended",
+      "chgAdded": "Added {value}",
+      "chgRemoved": "Removed {value}",
+      "chgNetworkTest": "Wi-Fi test: {value} Mbps at its slowest",
+      "chgEncodeTest": "This Mac's test: sends {value} in time",
+      "chgEncodeTestFailed": "This Mac's test: couldn't send 1080p in time",
+      "chgTiers": "Your tiers changed",
+      "oneHeadsetNotOpen": "Vision Captain not open yet",
+      "oneHeadsetOpen": "Vision Captain open. Waiting for the code",
+      "oneShowingMac": "Showing this Mac",
+      "oneCardNotPlugged": "Not plugged in",
+      "oneBadgeConnected": "Vision Pro connected",
+      "oneBadgeFound": "Vision Pro found",
+      "oneBadgeNotConnected": "Vision Pro not connected"
     },
     "notBuiltYet": "This isn't built yet",
     "unknownHeadset": "a Vision Pro this app doesn't know yet",
@@ -646,13 +1595,13 @@
       "pairingNotOpen": "Your Mac isn't open for pairing. Start pairing on your Mac first.",
       "couldNotReach": "Couldn't reach the other device. Check both are on the same network.",
       "connectionLost": "The connection dropped. Trying again.",
-      "keyRejected": "Your Mac and headset no longer match. Pair them again.",
+      "keyRejected": "Your Mac and Vision Pro no longer match. Pair them again.",
       "versionMismatch": "These two apps are different versions. Update both, then try again.",
       "localNetworkDenied": "This app can't see your local network. Turn on Local Network for it in Settings.",
       "listenerFailed": "Couldn't open a connection on this Mac. Trying again.",
       "couldNotStartPairing": "Couldn't start pairing. Check your Mac is on Wi-Fi or Ethernet, then try again.",
       "keyStorageFailed": "Couldn't save the pairing on this device. Try pairing again.",
-      "notConnected": "Your Mac and headset aren't connected yet.",
+      "notConnected": "Your Mac and Vision Pro aren't connected yet.",
       "testAlreadyRunning": "A test is already running. Wait for it to finish.",
       "testFailed": "The test didn't finish. Check both devices are still connected, then try again."
     },
