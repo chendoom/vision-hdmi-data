@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "catalogueVersion": 104,
+  "catalogueVersion": 106,
   "updatedOn": "2026-11-20",
   "updateNotice": null,
   "thresholds": {
@@ -31,7 +31,6 @@
   "availableFrom": {"ps5": "1.1"},
   "moreApps": [
     {"id": "cook-captain", "name": "Cook Captain", "blurb": "Bring a whole meal together, on time.", "appStoreID": "6821398126"},
-    {"id": "flow-captain", "name": "Flow Captain", "blurb": "Turn shared plans into clear workflows.", "appStoreID": "6805037246"},
     {"id": "wake-captain", "name": "Wake Captain", "blurb": "Agree wake-up times and check in as a family.", "appStoreID": "6824191409"}
   ],
   "tiers": {
@@ -1433,6 +1432,23 @@
       "oneCodeText": "Vision Captain is open in your Vision Pro. Choose this Mac there, then type the code.",
       "oneCodeHelpTitle": "It can't find this Mac?",
       "oneCodeHelp": "Check that this Mac and your Vision Pro are on the same Wi-Fi network, and that neither is sharing its internet connection.",
+      "onePairTitle": "Pair with your Vision Pro",
+      "onePairText": "Vision Captain is open in your Vision Pro. Choose this Mac there. A code then shows here and in your Vision Pro. If the two are the same, say so on both.",
+      "onePairWaiting": "Waiting for your Vision Pro to choose this Mac.",
+      "onePairAsk": "Is this the code in your Vision Pro?",
+      "onePairMatchedInHeadset": "Your Vision Pro says they match.",
+      "pairMatch": "They match",
+      "pairDifferent": "They're different",
+      "pairAgain": "Pair again",
+      "headsetCompareCode": "Is this the code on your Mac?",
+      "headsetCompareHelp": "Say they match only if your Mac shows the same code.",
+      "headsetMatchOnMacToo": "Now say they match on your Mac too.",
+      "headsetLookingForMac": "Open Vision Captain on your Mac. Keep both on the same Wi-Fi.",
+      "headsetChooseMac": "Choose your Mac.",
+      "headsetReconnectHelp": "Open Vision Captain on your Mac. They reconnect by themselves. Only if that doesn't work do you pair them again.",
+      "pairingStillLookingForMac": "Still looking. Check that Vision Captain is open on your Mac, and that both devices are on the same network.",
+      "oneHeadsetOpenToPair": "Vision Captain open. Waiting to pair",
+      "oneReconnectOrPair": "Your Vision Pro has paired with this Mac before, so it connects by itself in a few seconds. If it can't, you pair them again here.",
       "oneTestTitle": "Test the Wi-Fi to your Vision Pro",
       "oneTestAgainTitle": "Test the Wi-Fi to your Vision Pro again",
       "oneAddHelp": "Add {value} to what you play",
@@ -1818,6 +1834,7 @@
     "linkFailures": {
       "wrongCode": "That code didn't match. Check the code on your Mac and try again.",
       "tooManyWrongCodes": "Too many codes didn't match, so pairing closed. Start pairing again on your Mac.",
+      "pairingStopped": "Pairing was stopped, so nothing was paired. If the two codes were different, something else on your network may have answered. Try again.",
       "pairingTimedOut": "Pairing took too long. Start pairing again on your Mac.",
       "pairingNotOpen": "Your Mac isn't open for pairing. Start pairing on your Mac first.",
       "couldNotReach": "Couldn't reach the other device. Check both are on the same network.",
